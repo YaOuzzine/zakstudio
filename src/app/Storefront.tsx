@@ -296,16 +296,19 @@ function SignInPopover({
 // ============================================================================
 
 function Hero() {
-  // Video-first hero. The section's aspect-ratio matches the source 16:9 so
-  // the video plays at its native resolution without cropping or stretching.
-  // A cream fade-up at the bottom carries the headline + CTAs in dark text.
+  // Editorial / magazine-issue composition: full-viewport hero, video-first.
+  // Headline is lower-left-anchored with a dash-eyebrow, a mixed-type 2-line
+  // headline (bold Plus Jakarta + italic Fraunces gradient flourish on the
+  // accent word), a tight subtitle, then a mint pill + arrow-link CTA pair.
+  // A quiet "Issue · 01" stamp top-right of the composition gives the layout
+  // a balance point without competing with the video.
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[var(--bg)] aspect-video min-h-[520px]"
+      className="relative overflow-hidden bg-[var(--bg)] h-screen min-h-[680px]"
     >
       <video
-        className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         src="/hero-bg.mp4"
         autoPlay
         loop
@@ -315,42 +318,91 @@ function Hero() {
         aria-hidden
       />
 
-      {/* Cream fade-up — transparent over the upper video, settles to mostly
-          solid cream at the bottom so the headline + CTAs read clearly. */}
+      {/* Cream fade-up so the lower headline reads cleanly while the upper
+          third stays a crisp, untouched window into the video. */}
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden
         style={{
           background:
-            "linear-gradient(180deg, rgba(245,247,243,0) 0%, rgba(245,247,243,0) 45%, rgba(245,247,243,0.7) 72%, rgba(245,247,243,0.96) 100%)",
+            "linear-gradient(180deg, rgba(245,247,243,0) 0%, rgba(245,247,243,0) 30%, rgba(245,247,243,0.55) 58%, rgba(245,247,243,0.88) 82%, rgba(245,247,243,0.96) 100%)",
         }}
       />
 
-      <div className="relative mx-auto flex h-full w-full max-w-5xl flex-col justify-end px-6 pt-28 pb-12 sm:pb-16">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--brand-deep)]">
-          Editable templates · instantly yours
-        </p>
-        <h1 className="mt-4 max-w-3xl text-[40px] leading-[1.05] font-extrabold tracking-tight text-[var(--ink)] sm:text-[56px] lg:text-[68px]">
-          Designs that{" "}
-          <span className="brand-text-gradient">turn moments</span> into keepsakes.
-        </h1>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          Hand-crafted, editable templates for couples, milestones, and gifts.
-          Buy on Etsy, customize in your browser, export print-ready PDF.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            href="#shop"
-            className="brand-cta rounded-full px-5 py-3 text-[14px] font-semibold transition"
-          >
-            Browse the shop
-          </a>
-          <a
-            href="#how"
-            className="brand-cta-soft rounded-full px-5 py-3 text-[14px] font-semibold transition"
-          >
-            How it works
-          </a>
+      <div className="relative mx-auto h-full w-full max-w-6xl px-6 sm:px-10">
+        {/* Right-side editorial stamp — quiet, balances the lower-left text. */}
+        <div className="absolute right-6 sm:right-10 top-28 hidden md:flex items-start gap-2.5 text-[var(--ink-mute)]">
+          <span className="mt-2 h-px w-6 bg-[var(--ink-faint)]/70" aria-hidden />
+          <div className="text-right leading-tight">
+            <div
+              style={{ fontFamily: "'Fraunces', serif", fontWeight: 300, fontStyle: "italic" }}
+              className="text-[44px] tracking-tight text-[var(--ink-soft)]"
+            >
+              No. 01
+            </div>
+            <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--ink-faint)]">
+              The Keepsake Issue
+            </div>
+          </div>
+        </div>
+
+        <div className="flex h-full flex-col justify-end pb-20 sm:pb-24 lg:pb-28 pt-32">
+          {/* Dash + eyebrow */}
+          <div className="flex items-center gap-3">
+            <span
+              className="h-px w-10 bg-[var(--brand-mint)]"
+              aria-hidden
+            />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--brand-deep)]">
+              Editable templates · instantly yours
+            </span>
+          </div>
+
+          {/* Mixed-type headline. The bold sans carries the structural lines;
+              "moments" breaks out as Fraunces italic with the brand gradient,
+              giving the keepsake idea a hand-finished, editorial flourish. */}
+          <h1 className="mt-7 max-w-[18ch] text-[44px] sm:text-[60px] lg:text-[76px] leading-[0.98] font-extrabold tracking-tight text-[var(--ink)]">
+            Designs that turn
+            <br />
+            <span
+              className="brand-text-gradient"
+              style={{
+                fontFamily: "'Fraunces', serif",
+                fontStyle: "italic",
+                fontWeight: 500,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              moments
+            </span>{" "}
+            into keepsakes.
+          </h1>
+
+          <p className="mt-6 max-w-md text-[15px] leading-[1.65] text-[var(--ink-soft)]">
+            Hand-crafted, editable templates for couples, milestones, and gifts.
+            Buy on Etsy, customize in your browser, export print-ready PDF.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a
+              href="#shop"
+              className="brand-cta rounded-full px-6 py-3 text-[14px] font-semibold transition"
+            >
+              Browse the shop
+            </a>
+            <a
+              href="#how"
+              className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink)]"
+            >
+              How it works
+              <span
+                aria-hidden
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              >
+                →
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
