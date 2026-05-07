@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1280, initial-scale=1" />
+<title>LUMINA — A Love Story Template · For the Two of You</title>
+<link rel="stylesheet" href="magazine.css?v=5" />
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="#0F0E0E"/>
+    <rect x="120" y="120" width="160" height="160" fill="none" stroke="#D4A24C" stroke-width="2"/>
+    <text x="200" y="195" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="64" fill="#F4EBD0">L</text>
+    <text x="200" y="240" text-anchor="middle" font-family="monospace" font-size="12" fill="#D4A24C" letter-spacing="6">LUMINA</text>
+    <text x="200" y="260" text-anchor="middle" font-family="monospace" font-size="9" fill="#C87F5A" letter-spacing="4">FOR US · VOL. I</text>
+  </svg>
+</template>
+<style>
+  /* Small local overrides to make the guided experience land harder.
+     Everything structural still comes from magazine.css. */
+
+  /* Cover placeholder — sky tone so client sees a clean, intentional photo slot */
+  .cover__image .ph{ background: linear-gradient(180deg, #c9dce8 0%, #a8c2d6 100%); }
+
+  /* Landscape "drop your photo here" hint — used on the cover (P1) and How We Met hero (P4).
+     The illustration tells the user this is a photo slot, no icon needed. */
+  .ph--landscape{
+    background-image: url('assets/photo-placeholder-landscape.png') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  /* Suppress the auto-injected camera icon + caption when the landscape illustration is shown */
+  .ph--landscape .ph__icon,
+  .ph--landscape .ph__cap{ display:none !important; }
+  /* Soft caption stamp at the bottom of the landscape so the slot is unmistakable */
+  .ph--landscape::after{
+    content: attr(data-photo-cap) "  \2014  drop your photo here";
+    position:absolute;
+    left:50%; bottom:18px;
+    transform:translateX(-50%);
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#3a4a2e;
+    background:rgba(255,255,255,.78);
+    padding:6px 12px;
+    border-radius:2px;
+    white-space:nowrap;
+    z-index:2;
+  }
+  /* Lift the heavy scrim on the cover so the empty placeholder is actually visible */
+  .cover .scrim--heavy{
+    background:linear-gradient(180deg, rgba(15,14,14,.35) 0%, rgba(15,14,14,.05) 35%, rgba(15,14,14,.05) 65%, rgba(15,14,14,.55) 100%);
+  }
+  .feat1-hero .scrim--heavy{
+    background:linear-gradient(180deg, rgba(15,14,14,.35) 0%, rgba(15,14,14,.08) 35%, rgba(15,14,14,.08) 65%, rgba(15,14,14,.55) 100%);
+  }
+
+  /* Wider cover tag line so the "fill in your story" reads instantly */
+  .cover__tag{ max-width: 720px; }
+
+  /* Stop the "chap opener" filigree from feeling too small next to prompts */
+  .inter__sub{ max-width:620px; }
+</style>
+</head>
+<body>
+
+<!-- ========================================================
+     Navigation rail
+     ======================================================== -->
+<nav class="rail" aria-label="Issue pages">
+  <a href="#p01" title="Cover — your names">01</a>
+  <a href="#p02" title="Contents">02</a>
+  <a href="#p03" title="Chapter I opener">03</a>
+  <a href="#p04" title="How we met — hero">04</a>
+  <a href="#p04b" title="How we met — story">05</a>
+  <a href="#p05" title="Small things we kept">06</a>
+  <a href="#p06" title="Chapter II opener">07</a>
+  <a href="#p07" title="Confessions — you both answer">08</a>
+  <a href="#p08" title="Six photos of us">09</a>
+  <a href="#p09" title="Letters to each other">10</a>
+  <a href="#p10" title="Back cover">11</a>
+</nav>
+
+<!-- ========================================================
+     PAGE 01 — COVER  ·  Your names, your date, your start
+     ======================================================== -->
+<section class="cover grain" id="p01" data-screen-label="01 Cover">
+  <div class="cover__image" aria-hidden="true">
+    <div class="ph ph--landscape" data-photo-cap="YOUR COVER PHOTO"
+         data-edit-image="cover_photo" data-edit-group="Photos" data-edit-label="Cover photo"
+         style="--ph-bg:#bfd2df; background-image: url('assets/photo-placeholder-landscape.png');"></div>
+  </div>
+  <div class="scrim scrim--heavy"></div>
+
+  <header class="cover__top">
+    <div class="stamp" style="color:var(--cognac);">
+      LUMINA<br><span style="color:var(--linen);opacity:.7;">A LOVE STORY, DOCUMENTED</span>
+    </div>
+    <div class="stamp" style="text-align:right;color:var(--linen);opacity:.85;">
+      VOL. ONE · <span class="fill" data-edit="issue_month_year" data-edit-anchor="cover_top" data-edit-group="When &amp; Where" data-edit-label="Issue month / year" style="min-width:110px;">[Month &amp; Year]</span><br>
+      <span style="color:var(--cognac);">YOUR FIRST ISSUE</span>
+    </div>
+  </header>
+
+  <div class="cover__title">
+    <div class="cover__issue">
+      A LOVE STORY IN TEN CHAPTERS ·
+      <span class="fill" data-edit="city_met" data-edit-anchor="cover_intro" data-edit-group="When &amp; Where" data-edit-label="City where you met" style="min-width:160px;">[City where you met]</span> ·
+      <span class="fill" data-edit="country_met" data-edit-group="When &amp; Where" data-edit-label="Country" style="min-width:120px;">[Country]</span>
+    </div>
+
+    <p class="micro" style="text-align:center;color:var(--cognac);opacity:.8;margin:12px auto 6px;max-width:520px;">
+      Write your two first names below. Keep them short — this is the title of your film.
+    </p>
+
+    <h1 class="cover__masthead">
+      <span class="fill" data-edit="partner_a_name" data-edit-anchor="cover_masthead" data-edit-group="Names" data-edit-label="Your name" style="font-family:inherit;font-size:.95em;opacity:.6;min-width:180px;">[Your name]</span>
+      <span class="amp">&amp;</span>
+      <span class="fill" data-edit="partner_b_name" data-edit-anchor="cover_masthead" data-edit-group="Names" data-edit-label="Partner's name" style="font-family:inherit;font-size:.95em;opacity:.6;min-width:180px;">[Partner's name]</span>
+    </h1>
+
+    <p class="cover__tag">
+      A film about the two of you — how you met, what you became, and the small private language you speak when no one else is in the room.
+    </p>
+  </div>
+
+  <footer class="cover__bottom">
+    <div class="cover__teaser">
+      <b>Inside this issue</b>
+      The night you met · three small things you kept · the habit you secretly love ·
+      the photographs you almost missed · and two letters, written now, read later.
+    </div>
+    <div class="stamp" style="text-align:right;color:var(--cognac);">
+      NO. 01 · OF ONE<br>
+      <span style="color:var(--linen);opacity:.7;">FOR <span class="fill" data-edit="partner_b_name" data-edit-anchor="cover_dedication" style="color:var(--linen);opacity:.5;min-width:110px;">[Partner's name]</span>, WITH LOVE.</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ========================================================
+     PAGE 02 — CONTENTS  ·  Your two names, your shared facts
+     ======================================================== -->
+<section class="toc" id="p02" data-screen-label="02 Contents">
+  <div class="toc__head">
+    <div class="toc__kicker">Contents · A Love Story</div>
+    <h2 class="toc__title">The<br/>Story<br/>of Us.</h2>
+    <p class="toc__sub">
+      Ten chapters. Two voices. One long look at what the two of you have been quietly building.
+    </p>
+
+    <div class="toc__meta">
+      <div>
+        <b>Partner A</b>
+        <span class="fill" data-edit="partner_a_full_name" data-edit-group="Names" data-edit-label="Your full name" style="min-width:180px;">[Your full name]</span>
+      </div>
+      <div>
+        <b>Partner B</b>
+        <span class="fill" data-edit="partner_b_full_name" data-edit-group="Names" data-edit-label="Partner's full name" style="min-width:180px;">[Partner's full name]</span>
+      </div>
+      <div>
+        <b>Together since</b>
+        <span class="fill" data-edit="together_since" data-edit-group="When &amp; Where" data-edit-label="Together since (Month · Year)" style="min-width:140px;">[Month · Year]</span>
+      </div>
+      <div>
+        <b>Filmed in</b>
+        <span class="fill" data-edit="your_city" data-edit-group="When &amp; Where" data-edit-label="Your city (filmed in)" style="min-width:180px;">[Your city]</span>
+      </div>
+    </div>
+
+    <p class="micro" style="margin-top:18px;max-width:340px;">
+      Keep it simple — dates approximate, cities short.
+    </p>
+  </div>
+
+  <ol class="toc__list" start="1">
+    <li class="toc__item">
+      <span class="toc__num">I.</span>
+      <span class="toc__entry"><i>First Light.</i><small>Chapter opener · the moment before you knew</small></span>
+      <span class="toc__pg">P. 006</span>
+    </li>
+    <li class="toc__item">
+      <span class="toc__num">II.</span>
+      <span class="toc__entry"><i>How We Met</i> — the night, the room, what you both remember.<small>Feature · two voices</small></span>
+      <span class="toc__pg">P. 010</span>
+    </li>
+    <li class="toc__item">
+      <span class="toc__num">III.</span>
+      <span class="toc__entry"><i>Small Things We Kept</i> — the ticket, the napkin, the note.<small>Scrapbook · three of your real objects</small></span>
+      <span class="toc__pg">P. 022</span>
+    </li>
+    <li class="toc__item">
+      <span class="toc__num">IV.</span>
+      <span class="toc__entry"><i>Confessions.</i><small>Chapter opener · the things only you two know</small></span>
+      <span class="toc__pg">P. 030</span>
+    </li>
+    <li class="toc__item">
+      <span class="toc__num">V.</span>
+      <span class="toc__entry"><i>A &amp; B</i> — the same five questions, answered by each of you.<small>Feature · his answers / her answers / your shared ones</small></span>
+      <span class="toc__pg">P. 034</span>
+    </li>
+    <li class="toc__item">
+      <span class="toc__num">VI.</span>
+      <span class="toc__entry"><i>Photographs of Us</i> — five real pictures, with a simple caption each.<small>Photo essay</small></span>
+      <span class="toc__pg">P. 046</span>
+    </li>
+    <li class="toc__item">
+      <span class="toc__num">VII.</span>
+      <span class="toc__entry"><i>Letters to Each Other</i> — one each, to be reread later.<small>Dual letter · for your eyes only</small></span>
+      <span class="toc__pg">P. 058</span>
+    </li>
+    <li class="toc__item">
+      <span class="toc__num">VIII.</span>
+      <span class="toc__entry"><i>Credits &amp; Forever</i> — the songs, the supporting cast, the sequel.<small>Back cover</small></span>
+      <span class="toc__pg">P. 064</span>
+    </li>
+  </ol>
+
+  <span class="folio folio--l mono">LUMINA — FOR US</span>
+  <span class="folio folio--r mono">PP. 002 / 064</span>
+</section>
+
+<!-- ========================================================
+     PAGE 03 — CHAPTER I INTERMISSION  ·  First Light
+     ======================================================== -->
+<section class="inter" id="p03" data-screen-label="03 Chapter I">
+  <span class="inter__corner inter__corner--tl">CH. I · BEFORE YOU KNEW</span>
+  <div class="inter__frame">
+    <div class="inter__kick">— Chapter One —</div>
+    <h2 class="inter__roman">I<span class="dot">.</span></h2>
+    <div class="inter__rule"></div>
+    <p class="inter__title">First Light.</p>
+    <p style="font-family:'Fraunces', serif; font-style:italic; font-weight:300; font-size:20px; color:var(--linen); opacity:.75; margin-top:18px; max-width:540px; margin-left:auto; margin-right:auto; line-height:1.5;">
+      There is a version of each of you that existed the hour before you met.
+      Neither of you remembers them very well.
+    </p>
+    <p class="micro" style="color:var(--linen);opacity:.55;margin-top:28px;">
+      You don't need to edit this page. It's just a breath before the story.
+    </p>
+  </div>
+  <span class="inter__corner inter__corner--br">
+    <span class="fill" data-edit="city_met" data-edit-anchor="chapter_one_corner" style="min-width:120px;">[City]</span> ·
+    <span class="fill" data-edit="month_year_met" data-edit-anchor="chapter_one_corner" data-edit-group="When &amp; Where" data-edit-label="Month · Year you met" style="min-width:140px;">[Month · Year you met]</span>
+  </span>
+</section>
+
+<!-- ========================================================
+     PAGE 04 — HOW WE MET · HERO
+     ======================================================== -->
+<section class="feat1-hero" id="p04" data-screen-label="04 How We Met Hero">
+  <div class="feat1-hero__img" aria-hidden="true">
+    <div class="ph ph--landscape" data-photo-cap="HERO PHOTO · THE TWO OF YOU"
+         data-edit-image="hero_photo" data-edit-group="Photos" data-edit-label="How We Met — hero photo"
+         style="--ph-bg:#a8b8b3; background-image: url('assets/photo-placeholder-landscape.png');"></div>
+  </div>
+  <div class="scrim scrim--heavy"></div>
+
+  <div class="feat1-hero__content">
+    <header class="feat1-hero__kicker">
+      <span class="chip">FEATURE · 01</span>
+      <span>LUMINA · CH. I · HOW WE MET</span>
+      <span>PP. 010 / 021</span>
+    </header>
+
+    <h1 class="feat1-hero__name">
+      <span class="fill" data-edit="partner_a_name" data-edit-anchor="hero_short" style="font-family:inherit;font-size:.95em;opacity:.6;min-width:120px;">[A]</span>
+      <span class="and">&amp;</span>
+      <span class="fill" data-edit="partner_b_name" data-edit-anchor="hero_short" style="font-family:inherit;font-size:.95em;opacity:.6;min-width:120px;">[B]</span>
+    </h1>
+
+    <div class="feat1-hero__sub">
+      <p class="feat1-hero__lt">
+        A <span class="fill" data-edit="partner_a_occupation" data-edit-group="Story" data-edit-label="What you do" style="min-width:160px;">[What you do]</span>
+        and a <span class="fill" data-edit="partner_b_occupation" data-edit-group="Story" data-edit-label="What they do" style="min-width:180px;">[What they do]</span>,
+        one <span class="fill fill--long" data-edit="met_day_or_place" data-edit-group="Story" data-edit-label="The day / the place" style="min-width:260px;">[The day / the place]</span>,
+        and the longest conversation either of you had ever not-had.
+      </p>
+      <span class="eg">e.g. A teacher and a graphic designer, one rainy Tuesday at Ana's birthday party…</span>
+
+      <div class="feat1-hero__credits" style="margin-top:22px;">
+        <div>
+          <b>Words by</b>
+          <span class="fill" data-edit="partner_a_name" data-edit-anchor="hero_credits" style="min-width:120px;">[Your name]</span> &amp;
+          <span class="fill" data-edit="partner_b_name" data-edit-anchor="hero_credits" style="min-width:120px;">[Partner's name]</span>
+        </div>
+        <div>
+          <b>First met at</b>
+          <span class="fill fill--long" data-edit="met_place_date" data-edit-group="When &amp; Where" data-edit-label="Place · Date you first met" style="min-width:260px;">[Place · Date]</span>
+        </div>
+        <div>
+          <b>How long ago</b>
+          <span class="fill" data-edit="years_together" data-edit-anchor="hero_credits" data-edit-group="When &amp; Where" data-edit-label="Years together (e.g. 4 years)" style="min-width:100px;">[X years]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     PAGE 05 — HOW WE MET · BODY (dual perspectives)
+     ======================================================== -->
+<section class="feat1-body" id="p04b" data-screen-label="05 How We Met Body">
+  <div class="feat1-body__dateline">
+    <span class="fill" data-edit="city_met" data-edit-anchor="body_dateline" style="min-width:110px;">[City]</span> ·
+    <span class="fill" data-edit="month_year_met" data-edit-anchor="body_dateline" style="min-width:130px;">[Month · Year]</span>
+    → PRESENT &nbsp;·&nbsp; THE NIGHT WE MET
+  </div>
+
+  <p class="feat1-body__lead">
+    She was <span class="fill fill--long" data-edit="partner_a_doing" data-edit-group="Story" data-edit-label="What you were doing when you met" style="min-width:300px;">[What she was doing when you met]</span>.
+    He was <span class="fill fill--long" data-edit="partner_b_doing" data-edit-group="Story" data-edit-label="What they were doing when you met" style="min-width:300px;">[What he was doing at that moment]</span>.
+    Neither of you knew you were ten minutes from the beginning of the rest of your lives.
+  </p>
+  <span class="eg" style="margin-top:-4px;margin-bottom:20px;">
+    e.g. &ldquo;She was leaving a party early, coat already on. He was refilling his glass and not looking at anyone in particular.&rdquo;
+  </span>
+
+  <p class="micro" style="grid-column:1 / span 2; margin-top:4px; color:var(--sepia);">
+    Each of you fills in your own column. Write it alone, then swap. Don't read the other's first.
+  </p>
+
+  <!-- Dual-perspective interview -->
+  <div class="duo" style="grid-column:1 / span 2;">
+    <div class="duo__col a">
+      <h4>— Partner A</h4>
+      <p class="who"><span class="fill" data-edit="partner_a_name" data-edit-anchor="body_who" style="min-width:140px;">[Your name]</span></p>
+
+      <p class="duo__q">The first thing I noticed about you was —</p>
+      <p class="duo__a"><span class="fill fill--xl" data-edit="partner_a_first_thing_noticed" data-edit-group="Story" data-edit-label="A — first thing you noticed">[One specific thing. Not their looks — a detail.]</span></p>
+      <span class="eg">e.g. &ldquo;That you were watching the room more carefully than anyone in it.&rdquo;</span>
+
+      <p class="duo__q">What I honestly thought was —</p>
+      <p class="duo__a"><span class="fill fill--xl" data-edit="partner_a_first_thought" data-edit-group="Story" data-edit-label="A — first honest thought">[The first thought that went through your head]</span></p>
+      <span class="eg">e.g. &ldquo;This person has already decided something about me.&rdquo;</span>
+
+      <p class="duo__q">The moment I knew was —</p>
+      <p class="duo__a"><span class="fill fill--xl" data-edit="partner_a_moment_knew" data-edit-group="Story" data-edit-label="A — moment you knew">[A specific moment, not a big one]</span></p>
+      <span class="eg">e.g. &ldquo;On the tram home, six months in, for no reason at all.&rdquo;</span>
+
+      <p class="micro" style="margin-top:14px;">1–2 short lines each. Don't overthink.</p>
+    </div>
+
+    <div class="duo__divider"></div>
+
+    <div class="duo__col b">
+      <h4>— Partner B</h4>
+      <p class="who"><span class="fill" data-edit="partner_b_name" data-edit-anchor="body_who" style="min-width:140px;">[Partner's name]</span></p>
+
+      <p class="duo__q">The first thing I noticed about you was —</p>
+      <p class="duo__a"><span class="fill fill--xl" data-edit="partner_b_first_thing_noticed" data-edit-group="Story" data-edit-label="B — first thing they noticed">[One small, specific thing]</span></p>
+      <span class="eg">e.g. &ldquo;You looked at strangers the way people look at paintings.&rdquo;</span>
+
+      <p class="duo__q">What I honestly thought was —</p>
+      <p class="duo__a"><span class="fill fill--xl" data-edit="partner_b_first_thought" data-edit-group="Story" data-edit-label="B — first honest thought">[The first honest reaction]</span></p>
+      <span class="eg">e.g. &ldquo;I'm in trouble. I should probably leave now.&rdquo;</span>
+
+      <p class="duo__q">The moment I knew was —</p>
+      <p class="duo__a"><span class="fill fill--xl" data-edit="partner_b_moment_knew" data-edit-group="Story" data-edit-label="B — moment they knew">[A small, ordinary moment that wasn't]</span></p>
+      <span class="eg">e.g. &ldquo;Sunday morning, my kitchen, a cup of tea that had gone cold.&rdquo;</span>
+
+      <p class="micro" style="margin-top:14px;">Write it honestly. You can edit tomorrow.</p>
+    </div>
+  </div>
+
+  <blockquote class="feat1-body__pull" style="grid-column:1 / span 2; margin-top:28px;">
+    "<span class="fill fill--long" data-edit="pull_quote_line" data-edit-group="Story" data-edit-label="The line one of you said that night" style="min-width:320px;">[One line one of you said that night]</span>,"
+    <br/>and after that, everything.
+    <cite>
+      — <span class="fill" data-edit="pull_quote_who" data-edit-group="Story" data-edit-label="Who said it" style="min-width:100px;">[Who said it]</span> ·
+      the night we met
+    </cite>
+  </blockquote>
+  <span class="eg" style="grid-column:1 / span 2; margin-top:-14px;">
+    e.g. &ldquo;Stay for one more.&rdquo; — Keep it short. One remembered sentence is enough.
+  </span>
+
+  <!-- Plain-language photo guide (replaces technical pbrief) -->
+  <div class="photo-guide" style="grid-column:1 / span 2;">
+    <div class="photo-guide__hd">
+      <span>Add a photo for this spread</span>
+      <small>PLATE · 01 / 12</small>
+    </div>
+    <dl>
+      <dt>What to add</dt>
+      <dd>One candid photo of the two of you — not posed. Black &amp; white works best.</dd>
+
+      <dt>A few ideas</dt>
+      <dd>
+        <ul>
+          <li>One of you laughing, mid-sentence</li>
+          <li>One of you looking at the other, not at the camera</li>
+          <li>A phone photo is fine — honesty beats quality</li>
+        </ul>
+      </dd>
+
+      <dt>Tip</dt>
+      <dd>Put it small and centered between your two columns — like evidence between two statements.</dd>
+    </dl>
+  </div>
+
+  <span class="folio folio--l mono">LUMINA · HOW WE MET</span>
+  <span class="folio folio--r mono">PP. 012 / 064</span>
+</section>
+
+<!-- ========================================================
+     PAGE 06 — SCRAPBOOK · SMALL THINGS WE KEPT
+     ======================================================== -->
+<section class="scrap" id="p05" data-screen-label="06 Scrapbook">
+  <header class="scrap__head">
+    <div>
+      <div class="scrap__kick">Feature · 02 · The two of you, in objects</div>
+      <h2 class="scrap__title">Small <em>things</em> we kept</h2>
+    </div>
+    <div class="scrap__meta">
+      THREE REAL OBJECTS<br/>
+      <span class="fill" data-edit="year_met" data-edit-group="When &amp; Where" data-edit-label="Year met (e.g. 2021)" style="min-width:80px;">[Year met]</span> → <span class="fill" data-edit="this_year" data-edit-group="When &amp; Where" data-edit-label="This year" style="min-width:80px;">[This year]</span><br/>
+      — FROM YOU, TO YOU —
+    </div>
+  </header>
+
+  <div class="guide-ribbon" style="margin: 0 0 14px 0;">
+    <b>How this page works</b>
+    <span>Photograph or scan three real things you've kept. Add a short caption to each.</span>
+  </div>
+
+  <div class="scrap__board" style="height:1180px;">
+
+    <!-- CHAPTER: Meeting -->
+    <div class="chap-label" style="position:absolute; top:0; left:20px;">
+      Meeting.<small>Ch. 01 · the night you met</small>
+    </div>
+
+    <!-- Polaroid 1 — first night -->
+    <div class="polaroid" style="top:30px; left:60px; width:240px; height:300px; transform:rotate(-4deg);">
+      <div class="ph has-img" data-photo-cap="THE NIGHT YOU MET" style="--ph-bg:#d6c5a8; height:220px;"><img data-edit-image="polaroid_1_photo" data-edit-group="Photos" data-edit-label="Polaroid 1 — the night you met" src="assets/cloud-meadow.png" alt=""/></div>
+      <span class="polaroid__cap">
+        the night we met —
+        <span class="fill" data-edit="polaroid_1_date" data-edit-group="Story" data-edit-label="Polaroid 1 date" style="min-width:100px;">[Date]</span>
+      </span>
+    </div>
+
+    <!-- Artifact 1: a ticket / receipt -->
+    <div class="artifact ticket" style="top:90px; left:330px; transform:rotate(4deg);">
+      <div class="ticket__l">
+        <b>TICKET · RECEIPT · STUB</b>
+        FROM
+        <span style="color:var(--ink);"><span class="fill" data-edit="ticket_where" data-edit-group="Story" data-edit-label="Ticket — where you met" style="min-width:160px;">[Where you met]</span></span><br/>
+        PRICE <span class="fill" data-edit="ticket_price" data-edit-group="Story" data-edit-label="Ticket — price" style="min-width:50px;">[€]</span> · FOR TWO<br/>
+        STAMPED <span class="fill" data-edit="ticket_stamped" data-edit-group="Story" data-edit-label="Ticket — date · time" style="min-width:110px;">[Date · time]</span>
+      </div>
+      <div class="ticket__r">
+        01<small>NIGHT ONE</small>
+      </div>
+    </div>
+
+    <!-- Margin note — A -->
+    <div class="margin" style="top:70px; left:710px; transform:rotate(-3deg);">
+      <span class="fill fill--xl" data-edit="margin_note_a" data-edit-group="Story" data-edit-label="Margin note A — one handwritten line from that night" style="color:var(--wine); font-family:'Caveat', cursive; font-size:20px; line-height:1.25; min-width:200px;">
+        [A handwritten line from that night — one sentence]
+      </span>
+      <span class="eg" style="color:var(--wine);opacity:.6;margin-top:6px;">
+        e.g. &ldquo;He ordered the same drink as me — then apologised for it.&rdquo;
+      </span>
+    </div>
+
+    <div class="arrow-scribble" style="top:170px; left:310px;"></div>
+
+    <!-- Polaroid 2 — a small moment -->
+    <div class="polaroid polaroid--tape-tr" style="top:360px; left:220px; width:220px; height:260px; transform:rotate(3deg);">
+      <div class="ph has-img" data-photo-cap="A SMALL DETAIL" style="--ph-bg:#b8a890; height:180px;"><img data-edit-image="polaroid_2_photo" data-edit-group="Photos" data-edit-label="Polaroid 2 — a small detail" src="assets/cloud-meadow.png" alt=""/></div>
+      <span class="polaroid__cap">
+        <span class="fill" data-edit="polaroid_2_caption" data-edit-group="Story" data-edit-label="Polaroid 2 caption (4–6 words)" style="min-width:160px;">[Caption · 4–6 words]</span>
+      </span>
+    </div>
+
+    <!-- Artifact 2: a love-note napkin -->
+    <div class="artifact napkin" style="top:360px; left:480px; transform:rotate(-5deg);">
+      <span class="napkin__corner">
+        <span class="fill" data-edit="napkin_where_when" data-edit-group="Story" data-edit-label="Napkin — where · when" style="min-width:160px;">[Where · When]</span>
+      </span>
+      <div class="napkin__note">
+        <span class="fill fill--xl" data-edit="napkin_note" data-edit-group="Story" data-edit-label="Napkin — a small line" style="min-width:200px; font-family:'Caveat', cursive; font-size:1.1em;">
+          [A small line you once wrote or said to them]
+        </span>
+      </div>
+      <div class="napkin__clef">♥</div>
+    </div>
+
+    <!-- CHAPTER: Building -->
+    <div class="chap-label" style="position:absolute; top:680px; left:720px; transform:rotate(2deg);">
+      Building.<small>Ch. 02 · the years you kept choosing each other</small>
+    </div>
+
+    <!-- Polaroid 3 — first home / trip -->
+    <div class="polaroid" style="top:680px; left:40px; width:260px; height:290px; transform:rotate(-2deg);">
+      <div class="ph has-img" data-photo-cap="FIRST HOME OR TRIP" style="--ph-bg:#c8b89a; height:210px;"><img data-edit-image="polaroid_3_photo" data-edit-group="Photos" data-edit-label="Polaroid 3 — first home / trip" src="assets/cloud-meadow.png" alt=""/></div>
+      <span class="polaroid__cap">
+        the first <span class="fill" data-edit="polaroid_3_label" data-edit-group="Story" data-edit-label="Polaroid 3 label (home / trip / year)" style="min-width:140px;">[home / trip / year]</span>
+      </span>
+    </div>
+
+    <!-- Artifact 3: boarding pass / a journey -->
+    <div class="artifact boarding" style="top:760px; left:360px; transform:rotate(2deg);">
+      <div class="boarding__l">
+        <div class="wide">Passengers<b><span class="fill" data-edit="boarding_passengers" data-edit-group="Story" data-edit-label="Boarding pass — surnames" style="min-width:200px;">[Your surname / Partner's surname]</span></b></div>
+        <div class="route">
+          <span class="fill" data-edit="boarding_from" data-edit-group="Story" data-edit-label="Boarding pass — FROM" style="min-width:60px;">[FROM]</span>
+          <span>→</span>
+          <span class="fill" data-edit="boarding_to" data-edit-group="Story" data-edit-label="Boarding pass — TO" style="min-width:60px;">[TO]</span>
+        </div>
+        <div>Flight / Train<b><span class="fill" data-edit="boarding_flight_no" data-edit-group="Story" data-edit-label="Boarding pass — flight / train no." style="min-width:80px;">[No.]</span></b></div>
+        <div>Date<b><span class="fill" data-edit="boarding_date" data-edit-group="Story" data-edit-label="Boarding pass — date" style="min-width:100px;">[DD · MM · YY]</span></b></div>
+        <div>Together<b><span class="fill" data-edit="years_together" data-edit-anchor="boarding_pass" style="min-width:60px;">[X yrs]</span></b></div>
+        <div>Your song<b><span class="fill" data-edit="boarding_song" data-edit-group="Story" data-edit-label="Boarding pass — your song" style="min-width:160px;">[Song title]</span></b></div>
+      </div>
+      <div class="boarding__r">
+        <div>SEATS
+          <div class="seat">
+            <span class="fill" data-edit="boarding_seat_a" data-edit-group="Story" data-edit-label="Boarding pass — seat A" style="min-width:40px;">[##]</span><br/>
+            <span class="fill" data-edit="boarding_seat_b" data-edit-group="Story" data-edit-label="Boarding pass — seat B" style="min-width:40px;">[##]</span>
+          </div>
+        </div>
+        <div class="boarding__barcode"></div>
+        <div>US / 0001</div>
+      </div>
+    </div>
+
+    <!-- Margin note — B -->
+    <div class="margin margin--sepia" style="top:1000px; left:770px; transform:rotate(3deg); color:var(--wine);">
+      <span class="fill fill--xl" data-edit="margin_note_b" data-edit-group="Story" data-edit-label="Margin note B — a reply from the other" style="color:var(--wine); font-family:'Caveat', cursive; font-size:20px; line-height:1.25; min-width:200px;">
+        [A reply from the other of you — one line]
+      </span>
+      <span class="eg" style="color:var(--wine);opacity:.6;margin-top:6px;">
+        e.g. &ldquo;I panicked. It was the only drink I knew.&rdquo;
+      </span>
+    </div>
+
+    <div class="arrow-scribble" style="top:580px; left:560px; transform:rotate(140deg);"></div>
+  </div>
+
+  <!-- Plain-language photo guide -->
+  <div class="photo-guide" style="max-width:720px; margin-top:24px;">
+    <div class="photo-guide__hd">
+      <span>How to add your three objects</span>
+      <small>PLATES · 02 – 04 / 12</small>
+    </div>
+    <dl>
+      <dt>What to add</dt>
+      <dd>Three small real things you've kept from your story — one ticket, one note, one photo (or any three).</dd>
+
+      <dt>A few ideas</dt>
+      <dd>
+        <ul>
+          <li>A ticket stub, receipt, or pass from a day you remember</li>
+          <li>A hand-written note, a napkin, a text screenshot</li>
+          <li>A polaroid or phone photo of your first home, first trip, or first meal</li>
+        </ul>
+      </dd>
+
+      <dt>Tip</dt>
+      <dd>Phone photos of real objects on a plain table work perfectly. Imperfect is the point.</dd>
+    </dl>
+  </div>
+
+  <span class="folio folio--l mono">LUMINA · SMALL THINGS</span>
+  <span class="folio folio--r mono">PP. 022 / 064</span>
+</section>
+
+<!-- ========================================================
+     PAGE 07 — CHAPTER II INTERMISSION (Noir)
+     ======================================================== -->
+<section class="inter inter--noir grain" id="p06" data-screen-label="07 Chapter II">
+  <span class="inter__corner inter__corner--tl">CH. II · THINGS ONLY YOU TWO KNOW</span>
+  <div class="inter__frame">
+    <div class="inter__kick">— Chapter Two —</div>
+    <h2 class="inter__roman">II<span class="dot">.</span></h2>
+    <div class="inter__rule"></div>
+    <p class="inter__title">Confessions.</p>
+    <p class="inter__sub">
+      The inside jokes, the habits you only love because they're theirs,
+      the one thing you'd defend in court.
+    </p>
+    <p class="micro" style="color:var(--linen);opacity:.5;margin-top:22px;">
+      Nothing to fill on this page. Just a pause.
+    </p>
+  </div>
+  <span class="inter__corner inter__corner--br">FOR YOUR EYES ONLY — BOTH OF YOU</span>
+</section>
+
+<!-- ========================================================
+     PAGE 08 — A & B — you each answer the same questions
+     ======================================================== -->
+<section class="noir grain" id="p07" data-screen-label="08 A and B">
+  <div class="timecode">REC · AT YOUR KITCHEN TABLE</div>
+
+  <header class="noir__head">
+    <div class="noir__case">INTERVIEW<b>A &nbsp;&amp;&nbsp; B</b></div>
+    <div class="noir__center">THE THINGS ONLY YOU KNOW.</div>
+    <div class="noir__classified">FOR EACH OTHER · ONLY</div>
+  </header>
+
+  <!-- How this page works -->
+  <div class="prompt-card" style="color:var(--linen); border-color:var(--linen); max-width:720px; margin:0 auto 32px;">
+    <b>How this page works</b>
+    <p style="color:var(--linen); opacity:.9;">
+      Each of you answers the same five short prompts on your own side, without reading the other's first.
+      Then you swap pages. Black bars are for the lines you want to keep between the two of you.
+    </p>
+  </div>
+
+  <!-- Ransom pull quote (editorial, no inputs) -->
+  <div style="text-align:center; margin-bottom:36px;">
+    <div class="ransom" style="font-size:clamp(24px, 3.2vw, 44px);">
+      <span class="a">YOUR</span>
+      <span class="b">WORST</span>
+      <span class="c">HABIT</span>
+      <span class="d">IS</span>
+      <span class="e">ALSO</span>
+      <br/>
+      <span class="b strike">THE&nbsp;WORST</span>
+      <span class="a">THE</span>
+      <span class="c">THING</span>
+      <span class="d">I</span>
+      <span class="a">LOVE</span>
+      <span class="c">MOST.</span>
+    </div>
+    <span class="ransom__who">— ONE OF YOU, TO THE OTHER</span>
+  </div>
+
+  <div class="noir__body">
+
+    <!-- LEFT COLUMN — Partner A -->
+    <div>
+      <article class="casefile">
+        <div class="casefile__hd">
+          <span>
+            SUBJECT ·
+            <span class="fill" data-edit="partner_a_name" data-edit-anchor="confession_subject" style="min-width:120px;">[Your name]</span> /
+            <span class="fill" data-edit="partner_a_age" data-edit-group="Names" data-edit-label="Your age" data-edit-type="number" style="min-width:40px;">[Age]</span>
+          </span>
+          <span class="casefile__num">A-01</span>
+        </div>
+
+        <p><b>My first impression of you was:</b></p>
+        <span class="fill fill--xl" data-edit="partner_a_first_impression" data-edit-group="Confessions A" data-edit-label="A — first impression" style="font-family:'Special Elite', monospace; font-size:.85em;">
+          [One specific thing you thought when you first saw them]
+        </span>
+        <span class="eg">e.g. &ldquo;Too watchful. Filming even with no camera in hand.&rdquo;</span>
+
+        <p style="margin-top:10px;"><b>A small red flag I hid at first:</b></p>
+        <span class="redact" style="display:block;">
+          <span class="fill fill--xl" data-edit="partner_a_red_flag" data-edit-group="Confessions A" data-edit-label="A — small red flag (redacted)" style="color:transparent; font-family:'Special Elite', monospace;">
+            [Something you did to impress them that you can admit now]
+          </span>
+        </span>
+        <span class="eg">e.g. &ldquo;I lasted eleven hours before I texted first.&rdquo;</span>
+
+        <p style="margin-top:10px;"><b>A habit of yours I secretly love:</b></p>
+        <span class="fill fill--xl" data-edit="partner_a_habit_loved" data-edit-group="Confessions A" data-edit-label="A — habit you secretly love" style="font-family:'Special Elite', monospace; font-size:.85em;">
+          [One tiny habit you'd miss if they stopped]
+        </span>
+        <span class="eg">e.g. &ldquo;The way you re-read signs on the metro as if they might have changed.&rdquo;</span>
+
+        <p style="margin-top:10px;"><b>An inside joke only we get:</b></p>
+        <span class="redact" style="display:block;">
+          <span class="fill fill--xl" data-edit="partner_a_inside_joke" data-edit-group="Confessions A" data-edit-label="A — inside joke (redacted)" style="color:transparent; font-family:'Special Elite', monospace;">
+            [One line or word only the two of you laugh at]
+          </span>
+        </span>
+        <span class="eg">e.g. &ldquo;We both refuse pistachio ice cream, and neither of us knows why.&rdquo;</span>
+
+        <p style="margin-top:10px;"><b>What I knew the moment I met you:</b></p>
+        <span class="fill fill--xl" data-edit="partner_a_what_knew" data-edit-group="Confessions A" data-edit-label="A — what you knew the moment you met" style="font-family:'Special Elite', monospace; font-size:.85em;">
+          [One short sentence. Honest.]
+        </span>
+        <span class="eg">e.g. &ldquo;That you would be, at minimum, a long chapter.&rdquo;</span>
+
+        <p class="micro" style="margin-top:12px; color:var(--ink); opacity:.55;">
+          Keep each answer to 1–2 lines. Write it honestly — you can edit tomorrow.
+        </p>
+      </article>
+
+      <div class="evidence">Exhibit A · one habit of theirs I will defend in court</div>
+
+      <!-- Plain-language photo guide for A -->
+      <div class="photo-guide photo-guide--dark" style="margin-top:16px;">
+        <div class="photo-guide__hd">
+          <span>Photo · you, up close</span>
+          <small>PLATE · 05 / 12</small>
+        </div>
+        <dl>
+          <dt>What to add</dt>
+          <dd>A close-up, black-and-white photo of just your face — not smiling for the camera.</dd>
+
+          <dt>A few ideas</dt>
+          <dd>
+            <ul>
+              <li>Mid-conversation, looking slightly to one side</li>
+              <li>Strong side light from a window — shadow is okay</li>
+              <li>Phone portrait mode is fine, then turn it B&amp;W</li>
+            </ul>
+          </dd>
+
+          <dt>Tip</dt>
+          <dd>Pick a photo where you look like yourself — not like you're posing.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- CENTER COLUMN — shared -->
+    <div>
+      <div style="text-align:center; font-family:'Fraunces', serif; font-style:italic; font-weight:300; color:var(--linen); font-size:28px; line-height:1.35; padding:20px 0;">
+        "The thing I couldn't say out loud,<br/>I can finally write down."
+      </div>
+
+      <article class="casefile" style="transform:rotate(0deg); background:#e9dcb8;">
+        <div class="casefile__hd">
+          <span>SHARED · YOU BOTH ANSWER</span>
+          <span class="casefile__num">US-03</span>
+        </div>
+
+        <p><b>The moment everything changed:</b></p>
+        <p style="margin:0;">A —
+          <span class="fill fill--xl" data-edit="shared_moment_changed_a" data-edit-group="Confessions Shared" data-edit-label="A — the moment everything changed (your version)" style="font-family:'Special Elite', monospace; font-size:.85em;">
+            [What you remember]
+          </span>
+        </p>
+        <p style="margin:6px 0 0;">B —
+          <span class="fill fill--xl" data-edit="shared_moment_changed_b" data-edit-group="Confessions Shared" data-edit-label="B — the moment everything changed (their version)" style="font-family:'Special Elite', monospace; font-size:.85em;">
+            [What they remember]
+          </span>
+        </p>
+        <span class="eg">e.g. &ldquo;The ferry back home — nobody spoke, the light went pink.&rdquo;</span>
+
+        <p style="margin-top:14px;"><b>A future we've whispered about:</b></p>
+        <span class="fill fill--xl" data-edit="shared_future_whispered" data-edit-group="Confessions Shared" data-edit-label="A future you've whispered about" style="font-family:'Special Elite', monospace; font-size:.85em;">
+          [One small thing you both want, but haven't said loudly yet]
+        </span>
+        <span class="eg">e.g. &ldquo;The year we stop asking if we should — and just do.&rdquo;</span>
+
+        <p class="micro" style="margin-top:10px; color:var(--ink); opacity:.55;">
+          Answer this one out loud, together. Then write it down.
+        </p>
+      </article>
+    </div>
+
+    <!-- RIGHT COLUMN — Partner B -->
+    <div>
+      <article class="casefile casefile--r">
+        <div class="casefile__hd">
+          <span>
+            SUBJECT ·
+            <span class="fill" data-edit="partner_b_name" data-edit-anchor="confession_subject" style="min-width:120px;">[Partner's name]</span> /
+            <span class="fill" data-edit="partner_b_age" data-edit-group="Names" data-edit-label="Partner's age" data-edit-type="number" style="min-width:40px;">[Age]</span>
+          </span>
+          <span class="casefile__num">B-01</span>
+        </div>
+
+        <p><b>My first impression of you was:</b></p>
+        <span class="fill fill--xl" data-edit="partner_b_first_impression" data-edit-group="Confessions B" data-edit-label="B — first impression" style="font-family:'Special Elite', monospace; font-size:.85em;">
+          [One specific thing you thought when you first saw them]
+        </span>
+        <span class="eg">e.g. &ldquo;Someone who had already decided something about me.&rdquo;</span>
+
+        <p style="margin-top:10px;"><b>A small red flag I hid at first:</b></p>
+        <span class="redact" style="display:block;">
+          <span class="fill fill--xl" data-edit="partner_b_red_flag" data-edit-group="Confessions B" data-edit-label="B — small red flag (redacted)" style="color:transparent; font-family:'Special Elite', monospace;">
+            [Something small you pretended wasn't true]
+          </span>
+        </span>
+        <span class="eg">e.g. &ldquo;I told myself I wouldn't text first. I didn't make it to morning.&rdquo;</span>
+
+        <p style="margin-top:10px;"><b>A habit of yours I secretly love:</b></p>
+        <span class="fill fill--xl" data-edit="partner_b_habit_loved" data-edit-group="Confessions B" data-edit-label="B — habit secretly loved" style="font-family:'Special Elite', monospace; font-size:.85em;">
+          [A tiny, harmless thing they do]
+        </span>
+        <span class="eg">e.g. &ldquo;The way you eat an apple exactly around the core, in a spiral.&rdquo;</span>
+
+        <p style="margin-top:10px;"><b>An inside joke only we get:</b></p>
+        <span class="redact" style="display:block;">
+          <span class="fill fill--xl" data-edit="partner_b_inside_joke" data-edit-group="Confessions B" data-edit-label="B — inside joke (redacted)" style="color:transparent; font-family:'Special Elite', monospace;">
+            [Your private nickname or running joke]
+          </span>
+        </span>
+        <span class="eg">e.g. &ldquo;We still call the oven 'the beast.' It's been three years.&rdquo;</span>
+
+        <p style="margin-top:10px;"><b>What I knew the moment I met you:</b></p>
+        <span class="fill fill--xl" data-edit="partner_b_what_knew" data-edit-group="Confessions B" data-edit-label="B — what they knew the moment they met you" style="font-family:'Special Elite', monospace; font-size:.85em;">
+          [One short sentence]
+        </span>
+        <span class="eg">e.g. &ldquo;That I had found the argument I wanted for the rest of my life.&rdquo;</span>
+
+        <p class="micro" style="margin-top:12px; color:var(--ink); opacity:.55;">
+          Don't read their side until you've finished yours.
+        </p>
+      </article>
+
+      <div class="evidence" style="transform:rotate(1deg);">
+        Exhibit B · the thing they do that I pretend to hate
+      </div>
+
+      <!-- Plain-language photo guide for B -->
+      <div class="photo-guide photo-guide--dark" style="margin-top:16px;">
+        <div class="photo-guide__hd">
+          <span>Photo · them, up close</span>
+          <small>PLATE · 06 / 12</small>
+        </div>
+        <dl>
+          <dt>What to add</dt>
+          <dd>A close-up, black-and-white photo of your partner — mirror of your own (opposite side, same style).</dd>
+
+          <dt>A few ideas</dt>
+          <dd>
+            <ul>
+              <li>Taken in the same room, same light as yours</li>
+              <li>Slight turn towards you — they're looking across the page</li>
+              <li>Phone portrait mode, then B&amp;W — match yours</li>
+            </ul>
+          </dd>
+
+          <dt>Tip</dt>
+          <dd>The two photos should feel like a pair — same light, same mood.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <span class="folio folio--l mono" style="color:var(--tape); opacity:.8;">LUMINA · A &amp; B</span>
+  <span class="folio folio--r mono" style="color:var(--tape); opacity:.8;">PP. 036 / 064</span>
+</section>
+
+<!-- ========================================================
+     PAGE 09 — PHOTO ESSAY · FIVE PICTURES OF US
+     ======================================================== -->
+<section class="essay grain" id="p08" data-screen-label="09 Photo Essay">
+  <header class="essay__head">
+    <div>
+      <div class="essay__kick">Feature · 04 · Photographs of the two of you</div>
+      <h2 class="essay__title">Five photos<br/>of us.</h2>
+    </div>
+    <div class="essay__meta">
+      PLATES I — V<br/>
+      MOSTLY NOT LOOKING AT THE CAMERA<br/>
+      PICK FIVE REAL ONES
+    </div>
+  </header>
+
+  <div class="guide-ribbon" style="margin: 0 0 20px 0;">
+    <b>How this page works</b>
+    <span>Choose five photos you already have — then write one short caption for each.</span>
+  </div>
+
+  <figure class="plate">
+    <div class="plate__img"><div class="ph has-img" data-photo-cap="PLATE I · THE HANDS" style="--ph-bg:#a3b5b5;"><img data-edit-image="plate_1_photo" data-edit-group="Photos" data-edit-label="Plate I — the hands" src="assets/cloud-meadow.png" alt=""/></div></div>
+    <figcaption class="plate__cap">
+      <span class="plate__num">I.</span>
+      <span class="plate__text">
+        The hands. <span class="fill fill--long" data-edit="plate_1_caption" data-edit-group="Five Photos" data-edit-label="Plate I caption — what were your hands doing" style="min-width:260px;">[What were your hands doing?]</span>.
+        <span class="eg">e.g. &ldquo;Peeling clementines, Sunday morning.&rdquo;</span>
+        <small>A close-up of hands — yours, theirs, or both. No faces needed.</small>
+      </span>
+    </figcaption>
+  </figure>
+
+  <figure class="plate">
+    <div class="plate__img"><div class="ph has-img" data-photo-cap="PLATE II · A CANDID" style="--ph-bg:#b8a48a;"><img data-edit-image="plate_2_photo" data-edit-group="Photos" data-edit-label="Plate II — a candid" src="assets/cloud-meadow.png" alt=""/></div></div>
+    <figcaption class="plate__cap">
+      <span class="plate__num">II.</span>
+      <span class="plate__text">
+        <span class="fill fill--long" data-edit="plate_2_caption" data-edit-group="Five Photos" data-edit-label="Plate II caption — them when no one is looking" style="min-width:300px;">[Them, doing a thing they do when no one is looking]</span>.
+        <span class="eg">e.g. &ldquo;Him, quietly arranging books by colour.&rdquo;</span>
+        <small>A candid of just one of you — unguarded, not posed.</small>
+      </span>
+    </figcaption>
+  </figure>
+
+  <figure class="plate plate--wide essay__wide">
+    <div class="plate__img"><div class="ph has-img" data-photo-cap="PLATE III · THE WALK HOME" style="--ph-bg:#9bb0b8;"><img data-edit-image="plate_3_photo" data-edit-group="Photos" data-edit-label="Plate III — the walk home (wide)" src="assets/cloud-meadow.png" alt=""/></div></div>
+    <figcaption class="plate__cap">
+      <span class="plate__num">III.</span>
+      <span class="plate__text">
+        The walk home. <span class="fill fill--long" data-edit="plate_3_caption" data-edit-group="Five Photos" data-edit-label="Plate III caption — where were you walking back from" style="min-width:300px;">[Where were you walking back from?]</span>.
+        <span class="eg">e.g. &ldquo;Home from the bakery — still not tired of it.&rdquo;</span>
+        <small>A wide photo — the two of you from behind, or from a distance. Give it space.</small>
+      </span>
+    </figcaption>
+  </figure>
+
+  <figure class="plate">
+    <div class="plate__img"><div class="ph has-img" data-photo-cap="PLATE IV · INSIDE JOKE" style="--ph-bg:#a8a0b3;"><img data-edit-image="plate_4_photo" data-edit-group="Photos" data-edit-label="Plate IV — inside joke" src="assets/cloud-meadow.png" alt=""/></div></div>
+    <figcaption class="plate__cap">
+      <span class="plate__num">IV.</span>
+      <span class="plate__text">
+        <span class="fill fill--long" data-edit="plate_4_caption" data-edit-group="Five Photos" data-edit-label="Plate IV caption — the inside-joke photo" style="min-width:300px;">[A photo from a day you'd never explain to anyone else]</span>.
+        <span class="eg">e.g. &ldquo;Something about a lemon, a lamp, and a man named Carlos.&rdquo;</span>
+        <small>The in-joke photo. Doesn't need to make sense to anyone but you two.</small>
+      </span>
+    </figcaption>
+  </figure>
+
+  <figure class="plate">
+    <div class="plate__img"><div class="ph has-img" data-photo-cap="PLATE V · THE KITCHEN" style="--ph-bg:#b8a89a;"><img data-edit-image="plate_5_photo" data-edit-group="Photos" data-edit-label="Plate V — the kitchen" src="assets/cloud-meadow.png" alt=""/></div></div>
+    <figcaption class="plate__cap">
+      <span class="plate__num">V.</span>
+      <span class="plate__text">
+        The kitchen, the two cups. <span class="fill fill--long" data-edit="plate_5_caption" data-edit-group="Five Photos" data-edit-label="Plate V caption — one line about your mornings" style="min-width:260px;">[One line about your mornings]</span>.
+        <span class="eg">e.g. &ldquo;Two cups, two spoons — one of us always forgets the sugar.&rdquo;</span>
+        <small>A still life from your home — your mugs, your table, your mess.</small>
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="photo-guide" style="grid-column:1 / span 2; margin-top:28px;">
+    <div class="photo-guide__hd">
+      <span>How to pick your five photos</span>
+      <small>PLATES · 07 – 11 / 12</small>
+    </div>
+    <dl>
+      <dt>What to add</dt>
+      <dd>Five photos you already own — pick honesty over quality.</dd>
+
+      <dt>A few ideas</dt>
+      <dd>
+        <ul>
+          <li>Nobody needs to be looking at the camera in any of them</li>
+          <li>A mix — one close-up, one wide, one still life, one weird</li>
+          <li>Phone photos are perfect. Old ones especially.</li>
+        </ul>
+      </dd>
+
+      <dt>Tip</dt>
+      <dd>If a photo makes you smile in a private way, keep it. If it looks like an ad, skip it.</dd>
+    </dl>
+  </div>
+
+  <span class="folio folio--l mono">LUMINA · PHOTOS OF US</span>
+  <span class="folio folio--r mono">PP. 050 / 064</span>
+</section>
+
+<!-- ========================================================
+     PAGE 10 — LETTERS TO EACH OTHER
+     ======================================================== -->
+<section class="diary" id="p09" data-screen-label="10 Letters" style="grid-template-columns: 1fr;">
+  <div style="display:contents;">
+    <header style="margin-bottom:8px;">
+      <div class="diary__kicker">
+        Feature · 05 · Two letters · sealed until
+        <span class="fill" data-edit="future_year" data-edit-group="When &amp; Where" data-edit-label="Future year (sealed until)" style="min-width:110px;">[A future year]</span>
+      </div>
+      <h3 style="font-family:'Fraunces', serif; font-style:italic; font-weight:300; font-size:clamp(48px, 6vw, 92px); line-height:.95; margin:4px 0 10px; color:var(--ink);">
+        To you, <span style="color:var(--wine);">from me</span>.
+      </h3>
+      <p style="font-family:'Fraunces', serif; font-style:italic; font-size:20px; color:var(--sepia); margin:0 0 12px; max-width:720px;">
+        Each of you writes one short letter to the other — in your own words.
+        Seal it into this spread and read it again on your
+        <span class="fill" data-edit="anniversary_marker" data-edit-group="When &amp; Where" data-edit-label="Anniversary / 10th year marker" style="min-width:140px;">[anniversary / 10th year]</span>.
+      </p>
+    </header>
+
+    <div class="letters">
+      <!-- Letter A → B -->
+      <div class="letter-note letter-note--a">
+        <h5>FROM A &nbsp;·&nbsp; TO B</h5>
+        <p class="to">Dear <span class="fill" data-edit="partner_b_name" data-edit-anchor="letter_a_recipient" style="min-width:160px;">[Partner's name]</span>,</p>
+
+        <p>The thing I have never told you is
+          <span class="fill fill--xl" data-edit="letter_a_truth" data-edit-group="Letters A" data-edit-label="A — the thing I have never told you">[A small truth — nothing dramatic]</span>.
+        </p>
+        <span class="eg">e.g. &ldquo;…that I was already in love with you the night you wouldn't stay.&rdquo;</span>
+
+        <p style="margin-top:10px;">What I love most about the way you move through a room is
+          <span class="fill fill--xl" data-edit="letter_a_room_habit" data-edit-group="Letters A" data-edit-label="A — what I love most about how you move through a room">[One thing, very specific]</span>.
+        </p>
+        <span class="eg">e.g. &ldquo;…the way you listen before you answer, even to waiters.&rdquo;</span>
+
+        <p style="margin-top:10px;">When we're old, I want us to still
+          <span class="fill fill--xl" data-edit="letter_a_when_old" data-edit-group="Letters A" data-edit-label="A — when we're old, I want us to still…">[A tiny ritual, a small argument you hope survives]</span>.
+        </p>
+        <span class="eg">e.g. &ldquo;…argue about the radio on long drives.&rdquo;</span>
+
+        <p style="margin-top:10px;">If you're reading this and I'm not in the room,
+          <em>know that</em>
+          <span class="fill fill--xl" data-edit="letter_a_not_in_room" data-edit-group="Letters A" data-edit-label="A — if I'm not in the room, know that…">[Something only you would know to say]</span>.
+        </p>
+        <span class="eg">e.g. &ldquo;…I kept this letter, and that is a whole sentence.&rdquo;</span>
+
+        <p style="margin-top:14px;">Yours, always —</p>
+        <span class="sign"><span class="fill" data-edit="partner_a_name" data-edit-anchor="letter_a_signoff" style="min-width:160px;">[Your name]</span>.</span>
+
+        <p class="micro" style="margin-top:10px; opacity:.55;">
+          One page is plenty. Don't edit while you write.
+        </p>
+      </div>
+
+      <!-- Letter B → A -->
+      <div class="letter-note letter-note--b">
+        <h5>FROM B &nbsp;·&nbsp; TO A</h5>
+        <p class="to">Dear <span class="fill" data-edit="partner_a_name" data-edit-anchor="letter_b_recipient" style="min-width:160px;">[Your name]</span>,</p>
+
+        <p>The first time I saw you I thought
+          <span class="fill fill--xl" data-edit="letter_b_first_thought" data-edit-group="Letters B" data-edit-label="B — first thought when seeing you">[Your real first thought — not the polished one]</span>,
+          and I was already <em>wrong about everything else</em>.
+        </p>
+        <span class="eg">e.g. &ldquo;…you were too interesting to be that generous.&rdquo;</span>
+
+        <p style="margin-top:10px;">The sound I want to remember forever is
+          <span class="fill fill--xl" data-edit="letter_b_sound_remember" data-edit-group="Letters B" data-edit-label="B — a sound of them I want to remember">[A specific sound of them]</span>.
+        </p>
+        <span class="eg">e.g. &ldquo;…your laugh in the kitchen, from the next room.&rdquo;</span>
+
+        <p style="margin-top:10px;">Three promises:
+          <span class="fill" data-edit="letter_b_promise_small" data-edit-group="Letters B" data-edit-label="B — promise (a small one)" style="min-width:200px;">[A small one]</span>,
+          <span class="fill" data-edit="letter_b_promise_bigger" data-edit-group="Letters B" data-edit-label="B — promise (a bigger one)" style="min-width:200px;">[A bigger one]</span>, and
+          <span class="fill" data-edit="letter_b_promise_keep" data-edit-group="Letters B" data-edit-label="B — promise (the one you'll keep)" style="min-width:200px;">[The one you'll keep]</span>.
+        </p>
+        <span class="eg">e.g. &ldquo;…to always tell you the truth first / to keep learning you / to still make the third coffee.&rdquo;</span>
+
+        <p style="margin-top:10px;">On the day you doubt us, remember
+          <span class="fill fill--xl" data-edit="letter_b_real_afternoon" data-edit-group="Letters B" data-edit-label="B — a real afternoon to remember on doubtful days">[A real afternoon, a real moment]</span>.
+        </p>
+        <span class="eg">e.g. &ldquo;…the ferry back home — you fell asleep on my shoulder.&rdquo;</span>
+
+        <p style="margin-top:14px;">Yours, obstinately —</p>
+        <span class="sign"><span class="fill" data-edit="partner_b_name" data-edit-anchor="letter_b_signoff" style="min-width:160px;">[Partner's name]</span>.</span>
+
+        <p class="micro" style="margin-top:10px; opacity:.55;">
+          Write it in one sitting, seal it, don't reread for a year.
+        </p>
+      </div>
+    </div>
+
+    <div style="font-family:'Special Elite', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--sepia); margin-top:32px; text-align:center;">
+      — fold in half · tuck into the back of this book · open it again on
+      <span class="fill" data-edit="future_date_letters" data-edit-group="When &amp; Where" data-edit-label="A future date (open again on)" style="min-width:140px;">[A future date]</span> —
+    </div>
+  </div>
+
+  <span class="folio folio--l mono" style="color:var(--sepia);">LUMINA · LETTERS</span>
+  <span class="folio folio--r mono" style="color:var(--sepia);">PP. 058 / 064</span>
+</section>
+
+<!-- ========================================================
+     PAGE 11 — BACK COVER
+     ======================================================== -->
+<section class="back grain" id="p10" data-screen-label="11 Back Cover">
+  <header class="back__top">
+    <div>LUMINA · FOR US<br/><span>A LOVE STORY, DOCUMENTED</span></div>
+    <div style="text-align:right;">
+      <span class="fill" data-edit="issue_month_year" data-edit-anchor="back_top" style="min-width:120px;">[Month · Year]</span><br/>
+      <span>VOLUME ONE OF ONE</span>
+    </div>
+  </header>
+
+  <blockquote class="back__pull">
+    <span class="mark">"</span>Most love stories begin<br/>with very little evidence.<br/>
+    This one begins with <span style="color:var(--cognac); font-style:italic;">you</span>.<span class="mark">"</span>
+    <cite>— US, ON RECORD</cite>
+  </blockquote>
+
+  <footer class="back__credits">
+    <div>
+      <b>Directed by</b>
+      The two of you<br/>
+      Story by you both<br/>
+      Filmed in real time
+    </div>
+    <div>
+      <b>Starring</b>
+      <span class="fill" data-edit="partner_a_name" data-edit-anchor="back_starring" style="min-width:160px;">[Your name]</span><br/>
+      <span class="fill" data-edit="partner_b_name" data-edit-anchor="back_starring" style="min-width:160px;">[Partner's name]</span><br/>
+      and occasionally
+      <span class="fill" data-edit="back_supporting_cast" data-edit-group="Back Cover" data-edit-label="Pet / child / roommate" style="min-width:140px;">[Pet / child / roommate]</span>
+    </div>
+    <div>
+      <b>Songs we played</b>
+      <span class="fill" data-edit="song_1" data-edit-group="Back Cover" data-edit-label="Song 1 · artist" style="min-width:180px;">[Song 1 · artist]</span><br/>
+      <span class="fill" data-edit="song_2" data-edit-group="Back Cover" data-edit-label="Song 2 · artist" style="min-width:180px;">[Song 2 · artist]</span><br/>
+      <span class="fill" data-edit="song_3" data-edit-group="Back Cover" data-edit-label="Song 3 · artist" style="min-width:180px;">[Song 3 · artist]</span>
+    </div>
+    <div>
+      <b>Sequel release</b>
+      <span class="fill" data-edit="sequel_release_date" data-edit-group="Back Cover" data-edit-label="Sequel release date" style="min-width:140px;">[A future date]</span><br/>
+      Title:
+      <span class="fill" data-edit="sequel_title" data-edit-group="Back Cover" data-edit-label="Sequel title" style="min-width:180px;">[Give it a title]</span><br/>
+      Still filming, always.
+    </div>
+  </footer>
+
+  <div class="back__foot">— The story is still being filmed. You are in the next scene. —</div>
+</section>
+
+<script>
+  // Inject a visible "drop your photo here" affordance into every empty .ph
+  // (real SVG element — guaranteed to render across all rendering paths,
+  //  including html-to-image screenshots and PDF print).
+  (function () {
+    const ICON = `
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4"
+           stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <rect x="6" y="10" width="52" height="44" rx="3"></rect>
+        <circle cx="22" cy="24" r="4" fill="currentColor" stroke="none"></circle>
+        <path d="M6 46 L22 32 L34 42 L44 32 L58 46"></path>
+      </svg>`;
+    document.querySelectorAll('.ph').forEach(ph => {
+      // Skip if a real image was dropped in
+      if (ph.querySelector('img')) return;
+      if (ph.querySelector('.ph__icon')) return;
+      const icon = document.createElement('div');
+      icon.className = 'ph__icon';
+      icon.innerHTML = ICON;
+      const cap = ph.getAttribute('data-photo-cap') || 'ADD YOUR PHOTO HERE';
+      const label = document.createElement('div');
+      label.className = 'ph__cap';
+      label.textContent = cap;
+      ph.appendChild(icon);
+      ph.appendChild(label);
+    });
+  })();
+</script>
+</body>
+</html>

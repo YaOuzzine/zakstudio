@@ -1,0 +1,1806 @@
+/* ========================================================================
+   LUMINA — Issue N° 04 "The Nightfall Issue"
+   Editorial system in the visual language of prestige documentary
+   ======================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600;1,9..144,700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&family=Special+Elite&family=Archivo+Black&family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root{
+  /* Master palette — locked per brief */
+  --ink:        #0F0E0E;
+  --cream:      #F4EBD0;
+  --linen:      #F5EFE6;
+  --cognac:     #D4A24C;
+  --terracotta: #C87F5A;
+  --wine:       #6E1423;
+  --navy:       #2B2140;
+  --sepia:      #6B4E3D;
+
+  /* Cover-couple accent — Isadora & Matteo (Atlantic green, Alfama tile) */
+  --im-accent:  #3B6B5F;
+
+  /* Evidence-tape yellow (noir only, used sparingly) */
+  --tape:       #E8C547;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter', system-ui, sans-serif;
+  color:var(--ink);
+  background:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- Page shell ----------------------------------------------------- */
+.page{
+  position:relative;
+  width:100%;
+  min-height:100vh;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:repeat(12, 1fr);
+  column-gap:24px;
+  padding:48px 56px;
+}
+.page--ink   { background:var(--ink);   color:var(--linen); }
+.page--cream { background:var(--cream); color:var(--ink); }
+.page--linen { background:var(--linen); color:var(--ink); }
+
+/* Utility */
+.mono{ font-family:'JetBrains Mono', monospace; letter-spacing:.04em; font-weight:500; }
+.typewriter{ font-family:'Special Elite', 'Courier New', monospace; }
+.caveat{ font-family:'Caveat', cursive; }
+.fraunces{ font-family:'Fraunces', serif; }
+.oswald{ font-family:'Oswald', sans-serif; }
+.archivo-black{ font-family:'Archivo Black', sans-serif; }
+.playfair{ font-family:'Playfair Display', serif; }
+.bebas{ font-family:'Bebas Neue', sans-serif; }
+
+.caps{ text-transform:uppercase; letter-spacing:.24em; }
+.caps-tight{ text-transform:uppercase; letter-spacing:.12em; }
+
+/* Locator / corner stamp */
+.stamp{
+  font-family:'Special Elite', monospace;
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+/* Folio (page number) */
+.folio{
+  position:absolute;
+  bottom:28px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  opacity:.7;
+}
+.folio--l{ left:56px; }
+.folio--r{ right:56px; }
+
+/* Hairline rules */
+.rule{ height:1px; background:currentColor; opacity:.25; }
+.rule--cognac{ height:1px; background:var(--cognac); opacity:1; }
+
+/* Imagery treatments */
+.img-noir{
+  filter: saturate(.5) contrast(1.12) brightness(.92) sepia(.05);
+}
+.img-prestige{
+  filter: saturate(1.08) contrast(1.06) brightness(1.02);
+}
+.img-scrapbook{
+  filter: saturate(.88) sepia(.18) contrast(.96) brightness(1.03);
+}
+.img-bw{
+  filter: grayscale(1) contrast(1.08) brightness(.94);
+}
+
+/* Grain overlay */
+.grain::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image: url('grain.svg');
+  mix-blend-mode:overlay;
+  opacity:.45;
+  pointer-events:none;
+  z-index:5;
+}
+
+/* Film scrim for legibility over imagery */
+.scrim{
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(15,14,14,.25) 0%, rgba(15,14,14,0) 30%, rgba(15,14,14,0) 55%, rgba(15,14,14,.55) 100%);
+  pointer-events:none;
+}
+.scrim--heavy{
+  background:linear-gradient(180deg, rgba(15,14,14,.55) 0%, rgba(15,14,14,.15) 35%, rgba(15,14,14,.25) 65%, rgba(15,14,14,.75) 100%);
+}
+
+/* ============================================================
+   Photo placeholder — "drop your photo here" frame.
+   Solid color block with a centered camera glyph + caption,
+   so clients see exactly where to plug their own photo in.
+   Each section can still tint via --ph-bg for tonal variety.
+   ============================================================ */
+.ph{
+  position:relative;
+  width:100%;
+  height:100%;
+  background: var(--ph-bg, #b9d4e3);
+  overflow:hidden;
+  color: rgba(255,255,255,.92);
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+/* Centered "drop your photo" affordance — icon stacked above caption.
+   Real DOM nodes are injected by the inline <script> at the end of the
+   HTML so it renders reliably (live, screenshot, print, PPTX export). */
+.ph{
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+.ph__icon{
+  position: static;
+  width: clamp(40px, 22%, 96px);
+  aspect-ratio: 1 / 1;
+  min-width: 36px;
+  transform: none;
+  color: rgba(255,255,255,.94);
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.22));
+  pointer-events:none;
+  flex: 0 0 auto;
+}
+.ph__icon svg{ width:100%; height:100%; display:block; }
+.ph__cap{
+  position: static;
+  transform: none;
+  text-align:center;
+  font-family:'JetBrains Mono', monospace;
+  font-size: clamp(9px, 1.05vw, 11px);
+  letter-spacing: .26em;
+  font-weight: 700;
+  color: rgba(255,255,255,.96);
+  text-shadow: 0 1px 2px rgba(0,0,0,.28);
+  pointer-events:none;
+  text-transform: uppercase;
+  max-width: 90%;
+  line-height: 1.4;
+}
+/* Tiny corner stamp — gives it the "plate / frame" magazine feel */
+.ph__label{
+  position:absolute; left:14px; top:14px;
+  padding:4px 8px;
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.28);
+  z-index:2;
+}
+.ph__sub{
+  position:absolute; left:14px; bottom:14px; right:14px;
+  opacity:.7;
+  font-size:9px;
+  z-index:2;
+}
+/* Hide the affordance once a real image is dropped in */
+.ph.has-img .ph__icon, .ph.has-img .ph__cap,
+.ph:has(> img) .ph__icon, .ph:has(> img) .ph__cap{ display:none; }
+.ph.has-img::before,
+.ph.has-img::after,
+.ph:has(> img)::before,
+.ph:has(> img)::after{
+  display:none;
+}
+
+/* ========================================================================
+   PAGE 01 — COVER (Prestige)
+   Reference: prestige doc one-sheet / title card restraint
+   ======================================================================== */
+.cover{
+  min-height:100vh;
+  display:grid; grid-template-rows:auto 1fr auto;
+  padding:36px 56px 44px;
+  background:var(--ink);
+  color:var(--linen);
+  position:relative;
+  overflow:hidden;
+}
+.cover__top{
+  display:flex; justify-content:space-between; align-items:flex-start;
+  font-size:11px;
+  z-index:3;
+}
+.cover__top .stamp span{ display:block; opacity:.75; }
+.cover__image{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 60% 45%, rgba(59,107,95,.22), transparent 55%),
+    linear-gradient(180deg, #141312 0%, #0F0E0E 100%);
+}
+.cover__image .ph{ --ph-bg:#1a1612; height:100%; }
+.cover__image img{ width:100%; height:100%; object-fit:cover; opacity:.72; }
+.cover__title{
+  position:relative; z-index:3;
+  align-self:end;
+  margin-bottom:6vh;
+}
+.cover__issue{
+  font-family:'Special Elite', monospace;
+  font-size:12px;
+  letter-spacing:.22em;
+  color:var(--cognac);
+  margin-bottom:20px;
+  display:flex; gap:16px; align-items:center;
+}
+.cover__issue::before{
+  content:""; width:44px; height:1px; background:var(--cognac);
+}
+.cover__masthead{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(96px, 18vw, 320px);
+  line-height:.82;
+  letter-spacing:-0.02em;
+  color:var(--linen);
+  margin:0;
+}
+.cover__masthead .amp{
+  font-weight:400; font-style:italic; color:var(--cognac);
+}
+.cover__tag{
+  font-family:'Fraunces', serif;
+  font-weight:300;
+  font-style:italic;
+  font-size:clamp(20px, 1.8vw, 26px);
+  max-width:620px;
+  margin-top:32px;
+  line-height:1.4;
+  color:var(--linen);
+  opacity:.88;
+}
+.cover__bottom{
+  position:relative; z-index:3;
+  display:flex; justify-content:space-between; align-items:flex-end;
+  font-size:11px;
+}
+.cover__teaser{
+  max-width:360px;
+  font-family:'Inter', sans-serif;
+  font-size:12px;
+  line-height:1.6;
+  letter-spacing:.02em;
+  border-left:1px solid var(--cognac);
+  padding-left:16px;
+}
+.cover__teaser b{ color:var(--cognac); font-weight:500; letter-spacing:.14em; text-transform:uppercase; font-size:10px; display:block; margin-bottom:8px; }
+
+/* ========================================================================
+   PAGE 02 — TABLE OF CONTENTS (Prestige)
+   ======================================================================== */
+.toc{
+  background:var(--linen);
+  color:var(--ink);
+  padding:80px 10vw 64px;
+  min-height:100vh;
+  display:grid;
+  grid-template-columns: 1fr 1.4fr;
+  column-gap:80px;
+  position:relative;
+}
+.toc__head{
+  border-right:1px solid rgba(15,14,14,.18);
+  padding-right:48px;
+}
+.toc__kicker{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--wine);
+}
+.toc__title{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(80px, 9vw, 140px);
+  line-height:.9;
+  margin:24px 0 40px;
+}
+.toc__sub{
+  font-family:'Fraunces', serif;
+  font-size:18px;
+  line-height:1.55;
+  max-width:360px;
+  color:var(--sepia);
+  font-style:italic;
+  font-weight:400;
+}
+.toc__meta{
+  margin-top:56px;
+  font-family:'Inter', sans-serif;
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink);
+}
+.toc__meta div + div{ margin-top:10px; }
+.toc__meta b{ color:var(--cognac); font-weight:600; margin-right:8px; }
+
+.toc__list{ padding-top:36px; }
+.toc__item{
+  display:grid;
+  grid-template-columns: 70px 1fr auto;
+  align-items:baseline;
+  gap:28px;
+  padding:22px 0;
+  border-bottom:1px solid rgba(15,14,14,.15);
+}
+.toc__item:first-child{ border-top:1px solid rgba(15,14,14,.15); }
+.toc__num{
+  font-family:'Fraunces', serif;
+  font-weight:300;
+  font-style:italic;
+  font-size:30px;
+  color:var(--cognac);
+}
+.toc__entry{
+  font-family:'Fraunces', serif;
+  font-size:22px;
+  line-height:1.25;
+  color:var(--ink);
+}
+.toc__entry small{
+  display:block;
+  font-family:'Inter', sans-serif;
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--sepia);
+  margin-top:6px;
+}
+.toc__pg{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  letter-spacing:.2em;
+  color:var(--sepia);
+}
+
+/* ========================================================================
+   PAGE 03 — CHAPTER I INTERMISSION (Prestige silence)
+   ======================================================================== */
+.inter{
+  background:var(--ink);
+  color:var(--linen);
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  position:relative;
+  padding:80px;
+}
+.inter__frame{
+  text-align:center;
+}
+.inter__roman{
+  font-family:'Fraunces', serif;
+  font-weight:200;
+  font-size:clamp(160px, 22vw, 420px);
+  line-height:1;
+  letter-spacing:-0.04em;
+  margin:0;
+  color:var(--linen);
+}
+.inter__roman .dot{ color:var(--cognac); }
+.inter__title{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(36px, 4vw, 64px);
+  letter-spacing:.02em;
+  margin:24px 0 0;
+  color:var(--linen);
+}
+.inter__kick{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:var(--cognac);
+  margin-bottom:40px;
+}
+.inter__rule{
+  width:80px; height:1px; background:var(--cognac);
+  margin:32px auto 0;
+}
+.inter__corner{
+  position:absolute;
+  font-family:'Special Elite', monospace;
+  font-size:11px;
+  letter-spacing:.22em;
+  color:var(--linen);
+  opacity:.6;
+}
+.inter__corner--tl{ top:40px; left:56px; }
+.inter__corner--br{ bottom:40px; right:56px; }
+
+/* ========================================================================
+   PAGE 04 — FEATURE 1: COVER COUPLE (Prestige, 2 spreads)
+   ======================================================================== */
+.feat1-hero{
+  position:relative;
+  min-height:100vh;
+  background:var(--ink);
+  color:var(--linen);
+  overflow:hidden;
+  display:grid;
+  grid-template-rows:1fr;
+}
+.feat1-hero__img{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, #1c2422 0%, #0e1513 100%);
+}
+.feat1-hero__img .ph{ --ph-bg:#162321; width:100%; height:100%; }
+.feat1-hero__img img{ width:100%; height:100%; object-fit:cover; }
+.feat1-hero__content{
+  position:relative; z-index:2;
+  padding:44px 56px;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  height:100vh;
+}
+.feat1-hero__kicker{
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--linen);
+}
+.feat1-hero__kicker .chip{
+  background:var(--im-accent); color:var(--linen);
+  padding:5px 10px; letter-spacing:.24em;
+}
+.feat1-hero__name{
+  align-self:end;
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(80px, 15vw, 260px);
+  line-height:.82;
+  letter-spacing:-0.02em;
+  margin:0 0 12px;
+}
+.feat1-hero__name .and{
+  font-family:'Caveat', cursive;
+  font-style:normal;
+  color:var(--cognac);
+  font-weight:500;
+  font-size:.55em;
+  vertical-align:.15em;
+  margin:0 .12em;
+}
+.feat1-hero__sub{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  gap:40px;
+  padding-top:20px;
+  border-top:1px solid rgba(244,235,208,.35);
+}
+.feat1-hero__lt{
+  max-width:420px;
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-size:22px;
+  line-height:1.4;
+  color:var(--linen);
+}
+.feat1-hero__credits{
+  font-family:'Inter', sans-serif;
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--linen);
+  text-align:right;
+  line-height:2;
+  opacity:.9;
+}
+.feat1-hero__credits b{ color:var(--im-accent); font-weight:500; }
+
+/* Feature 1 body spread */
+.feat1-body{
+  background:var(--linen);
+  color:var(--ink);
+  padding:80px 56px 64px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:56px;
+  min-height:100vh;
+  position:relative;
+}
+.feat1-body__lead{
+  grid-column: 1 / span 2;
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(28px, 3.2vw, 44px);
+  line-height:1.2;
+  color:var(--ink);
+  max-width:1000px;
+  margin-bottom:8px;
+}
+.feat1-body__dateline{
+  grid-column: 1 / span 2;
+  font-family:'Special Elite', monospace;
+  font-size:11px;
+  letter-spacing:.22em;
+  color:var(--im-accent);
+  margin-bottom:16px;
+  display:flex; align-items:center; gap:14px;
+}
+.feat1-body__dateline::after{
+  content:""; flex:1; height:1px; background:var(--im-accent); opacity:.5;
+}
+.feat1-body__col p{
+  font-family:'Inter', sans-serif;
+  font-size:15.5px;
+  line-height:1.7;
+  color:var(--ink);
+  margin:0 0 16px;
+  text-wrap:pretty;
+}
+.feat1-body__col p:first-child::first-letter{
+  font-family:'Fraunces', serif;
+  font-weight:300;
+  float:left;
+  font-size:92px;
+  line-height:.82;
+  padding:6px 10px 0 0;
+  color:var(--wine);
+}
+.feat1-body__pull{
+  grid-column: 1 / span 2;
+  text-align:center;
+  padding:48px 8%;
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(34px, 4vw, 56px);
+  line-height:1.2;
+  color:var(--wine);
+  position:relative;
+}
+.feat1-body__pull::before, .feat1-body__pull::after{
+  content:""; width:60px; height:1px; background:var(--cognac);
+  display:block; margin:0 auto 24px;
+}
+.feat1-body__pull::after{ margin:24px auto 0; }
+.feat1-body__pull cite{
+  display:block;
+  font-family:'Inter', sans-serif;
+  font-style:normal;
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--sepia);
+  margin-top:16px;
+}
+
+/* ========================================================================
+   PAGE 05 — SCRAPBOOK (Bio)
+   ======================================================================== */
+.scrap{
+  background:var(--cream);
+  color:var(--ink);
+  padding:72px 64px 96px;
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+.scrap__head{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  align-items:end;
+  border-bottom:1px solid var(--sepia);
+  padding-bottom:20px;
+  margin-bottom:40px;
+}
+.scrap__kick{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--wine);
+}
+.scrap__title{
+  font-family:'Bebas Neue', sans-serif;
+  font-size:clamp(72px, 10vw, 160px);
+  line-height:.9;
+  letter-spacing:.01em;
+  margin:8px 0 0;
+  color:var(--ink);
+}
+.scrap__title em{
+  font-family:'Caveat', cursive;
+  font-style:normal;
+  color:var(--terracotta);
+  font-weight:500;
+  font-size:.7em;
+  vertical-align:.08em;
+  margin:0 .08em;
+}
+.scrap__meta{
+  text-align:right;
+  font-family:'Special Elite', monospace;
+  font-size:11px;
+  letter-spacing:.18em;
+  color:var(--sepia);
+  line-height:1.8;
+}
+
+/* Grid broken on purpose */
+.scrap__board{
+  position:relative;
+  min-height:900px;
+}
+.chap-label{
+  font-family:'Caveat', cursive;
+  font-size:36px;
+  color:var(--wine);
+  transform:rotate(-3deg);
+  display:inline-block;
+}
+.chap-label small{
+  display:block;
+  font-family:'Special Elite', monospace;
+  font-size:10px;
+  letter-spacing:.24em;
+  color:var(--sepia);
+  transform:rotate(3deg);
+}
+
+/* Polaroid */
+.polaroid{
+  background:#faf2df;
+  padding:14px 14px 44px;
+  box-shadow: 0 10px 24px rgba(107,78,61,.22), 0 2px 4px rgba(107,78,61,.18);
+  position:absolute;
+}
+.polaroid .ph, .polaroid img{
+  width:100%; height:100%; display:block;
+}
+.polaroid__cap{
+  position:absolute;
+  left:14px; right:14px; bottom:10px;
+  font-family:'Caveat', cursive;
+  font-size:19px;
+  color:var(--sepia);
+  text-align:center;
+  line-height:1.1;
+}
+.polaroid::before{
+  /* scotch tape */
+  content:"";
+  position:absolute;
+  top:-10px; left:50%; transform:translateX(-50%) rotate(-3deg);
+  width:80px; height:22px;
+  background:rgba(232,197,71,.45);
+  border-left:1px dashed rgba(0,0,0,.08);
+  border-right:1px dashed rgba(0,0,0,.08);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+.polaroid--tape-tr::before{ left:auto; right:-10px; top:-6px; transform:rotate(28deg); }
+
+/* Artifacts */
+.artifact{
+  position:absolute;
+  box-shadow: 0 8px 20px rgba(107,78,61,.25);
+}
+.ticket{
+  background:#e9dcc3;
+  border:1px dashed var(--sepia);
+  padding:14px 18px;
+  font-family:'Special Elite', monospace;
+  color:var(--ink);
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:18px;
+  align-items:center;
+  width:320px;
+}
+.ticket__l{ font-size:11px; letter-spacing:.14em; line-height:1.6; }
+.ticket__l b{ display:block; font-size:20px; font-family:'Oswald', sans-serif; letter-spacing:.06em; color:var(--wine); margin-bottom:4px; }
+.ticket__r{
+  font-family:'Oswald', sans-serif;
+  font-size:34px; font-weight:600;
+  color:var(--wine);
+  border-left:1px dashed var(--sepia);
+  padding-left:18px;
+  letter-spacing:.02em;
+}
+.ticket__r small{ display:block; font-family:'Special Elite',monospace; font-size:9px; color:var(--sepia); letter-spacing:.2em; margin-top:4px; }
+
+.napkin{
+  background:#fffaf0;
+  width:280px; height:230px;
+  padding:20px;
+  color:var(--navy);
+  position:absolute;
+  box-shadow: 0 8px 24px rgba(107,78,61,.3);
+  display:flex; flex-direction:column; justify-content:space-between;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(110,20,35,.05) 0 2px, transparent 2px),
+    linear-gradient(135deg, #fffaf0 80%, #f3e7cf 100%);
+}
+.napkin__note{
+  font-family:'Caveat', cursive;
+  font-size:22px;
+  color:#1b3a8c;
+  line-height:1.1;
+  transform:rotate(-1deg);
+}
+.napkin__clef{
+  font-family:'Fraunces', serif;
+  font-size:64px;
+  color:#1b3a8c;
+  line-height:1;
+  align-self:flex-end;
+  transform:rotate(-6deg);
+}
+.napkin__corner{
+  position:absolute; top:8px; right:12px;
+  font-family:'Special Elite', monospace; font-size:9px; color:var(--sepia); letter-spacing:.2em;
+}
+
+.boarding{
+  background:#f2ead4;
+  width:360px;
+  font-family:'Oswald', sans-serif;
+  color:var(--ink);
+  display:grid;
+  grid-template-columns: 1fr 90px;
+  border:1px solid var(--sepia);
+}
+.boarding__l{
+  padding:12px 14px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:8px 14px;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--sepia);
+}
+.boarding__l b{ display:block; font-family:'Oswald',sans-serif; font-weight:600; color:var(--wine); font-size:22px; letter-spacing:.03em; margin-top:2px; }
+.boarding__l .wide{ grid-column:1 / span 2; }
+.boarding__l .wide b{ font-size:15px; color:var(--ink); letter-spacing:.08em;}
+.boarding__l .route{ grid-column:1 / span 2; display:flex; align-items:center; gap:10px; font-size:28px; color:var(--wine); font-weight:600; letter-spacing:.04em;}
+.boarding__l .route span{ font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--sepia); letter-spacing:.2em;}
+.boarding__r{
+  border-left:1px dashed var(--sepia);
+  padding:12px 8px;
+  display:flex; flex-direction:column; justify-content:space-between; align-items:center;
+  text-align:center;
+  font-size:9px; letter-spacing:.16em; color:var(--sepia);
+  text-transform:uppercase;
+}
+.boarding__r .seat{ font-family:'Oswald',sans-serif; font-size:30px; font-weight:700; color:var(--wine); letter-spacing:.05em; }
+.boarding__barcode{
+  width:60px; height:40px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px);
+}
+
+/* Margin notes */
+.margin{
+  position:absolute;
+  font-family:'Caveat', cursive;
+  color:var(--wine);
+  font-size:22px;
+  line-height:1.1;
+  max-width:180px;
+}
+.margin--sepia{ color:var(--sepia); }
+.arrow-scribble{
+  position:absolute;
+  width:80px; height:40px;
+  border-bottom:2px solid var(--wine);
+  border-right:2px solid var(--wine);
+  border-radius: 0 0 50% 0;
+  transform: rotate(-30deg);
+}
+.arrow-scribble::after{
+  content:""; position:absolute; right:-6px; bottom:-8px;
+  border:6px solid transparent; border-left-color:var(--wine); transform:rotate(30deg);
+}
+
+/* ========================================================================
+   PAGE 06 — CHAPTER II INTERMISSION (Noir)
+   ======================================================================== */
+.inter--noir .inter__kick{ color:var(--wine); }
+.inter--noir .inter__roman .dot{ color:var(--wine); }
+.inter--noir .inter__rule{ background:var(--wine); }
+.inter--noir .inter__title{ font-family:'Special Elite', monospace; font-style:normal; letter-spacing:.18em; text-transform:uppercase; font-size:clamp(20px, 2vw, 28px); }
+.inter--noir .inter__sub{
+  font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--linen); opacity:.5; margin-top:24px;
+}
+.inter--noir .inter__corner{ color:var(--linen); }
+.inter--noir{
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 3px),
+    var(--ink);
+}
+
+/* ========================================================================
+   PAGE 07 — RED FLAGS CONFESSIONAL (Noir)
+   ======================================================================== */
+.noir{
+  background:var(--ink);
+  color:var(--linen);
+  padding:60px 56px 80px;
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+.noir__head{
+  display:grid;
+  grid-template-columns: auto 1fr auto;
+  gap:24px;
+  align-items:center;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(232,197,71,.4);
+  margin-bottom:40px;
+}
+.noir__case{
+  font-family:'Special Elite', monospace;
+  font-size:10px;
+  letter-spacing:.22em;
+  color:var(--tape);
+  text-transform:uppercase;
+}
+.noir__case b{ display:block; color:var(--linen); font-size:18px; letter-spacing:.14em; margin-top:2px;}
+.noir__center{
+  text-align:center;
+  font-family:'Archivo Black', sans-serif;
+  font-size:clamp(28px, 4.2vw, 56px);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--linen);
+}
+.noir__center span{ color:var(--wine); }
+.noir__classified{
+  font-family:'Special Elite', monospace;
+  font-size:11px;
+  letter-spacing:.3em;
+  color:var(--tape);
+  text-transform:uppercase;
+  border:1px solid var(--tape);
+  padding:6px 10px;
+}
+
+.noir__body{
+  display:grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap:36px;
+  align-items:start;
+}
+
+/* Typewriter case file */
+.casefile{
+  background:#f1e7c8;
+  color:var(--ink);
+  padding:22px 22px 26px;
+  font-family:'Special Elite', monospace;
+  font-size:13.5px;
+  line-height:1.6;
+  box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 2px 0 rgba(232,197,71,.1);
+  position:relative;
+  transform:rotate(-1.2deg);
+}
+.casefile--r{ transform:rotate(1.5deg); }
+.casefile::before{
+  content:"";
+  position:absolute; top:-14px; left:50%;
+  transform:translateX(-50%) rotate(-2deg);
+  width:110px; height:26px;
+  background:rgba(232,197,71,.7);
+  box-shadow: 0 2px 4px rgba(0,0,0,.3);
+}
+.casefile__hd{
+  display:flex; justify-content:space-between; align-items:center;
+  padding-bottom:10px; margin-bottom:12px;
+  border-bottom:1.5px dashed var(--sepia);
+  font-size:10px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--wine);
+}
+.casefile__num{ font-size:11px; color:var(--ink); }
+.casefile p{ margin:0 0 10px; }
+
+/* Redaction bar */
+.redact{
+  display:inline-block;
+  background:var(--ink);
+  color:transparent;
+  padding:1px 6px;
+  border-radius:1px;
+  user-select:none;
+  animation: redact-flicker 6s steps(1, end) infinite;
+}
+@keyframes redact-flicker{
+  0%,94%,100%{ background:var(--ink); color:transparent; }
+  96%{ background:transparent; color:var(--ink); }
+  98%{ background:var(--ink); color:transparent; }
+}
+
+/* Evidence-tape yellow callout */
+.evidence{
+  background:var(--tape);
+  color:var(--ink);
+  padding:14px 18px;
+  font-family:'Oswald', sans-serif;
+  font-weight:600;
+  font-size:14px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  display:flex; align-items:center; gap:14px;
+  transform:rotate(-1deg);
+  border-top:3px solid var(--ink);
+  border-bottom:3px solid var(--ink);
+  box-shadow: 0 10px 24px rgba(0,0,0,.4);
+  margin:8px 0;
+}
+.evidence::before{
+  content:"▲"; color:var(--ink); font-size:12px;
+}
+
+/* Ransom-note pull quote */
+.ransom{
+  font-family:'Archivo Black', sans-serif;
+  font-size:clamp(32px, 4.4vw, 60px);
+  line-height:1.05;
+  letter-spacing:.01em;
+  text-align:center;
+  color:var(--linen);
+  text-transform:uppercase;
+  padding:24px 0;
+}
+.ransom span{ display:inline-block; padding:2px 10px; margin:3px 2px; }
+.ransom .a{ background:var(--linen); color:var(--ink); transform:rotate(-2deg); font-family:'Archivo Black', sans-serif; }
+.ransom .b{ background:transparent; color:var(--linen); transform:rotate(1deg); font-family:'Special Elite', monospace; }
+.ransom .c{ background:var(--wine); color:var(--linen); transform:rotate(-1deg); font-family:'Oswald', sans-serif; font-weight:700; }
+.ransom .d{ background:var(--tape); color:var(--ink); transform:rotate(3deg); font-family:'Archivo Black', sans-serif; }
+.ransom .e{ background:transparent; color:var(--tape); transform:rotate(-1.5deg); font-family:'Archivo Black', sans-serif; border:2px solid var(--tape); }
+.ransom .strike{ text-decoration: line-through; text-decoration-color:var(--wine); text-decoration-thickness:3px; }
+
+.ransom__who{
+  display:block;
+  text-align:center;
+  font-family:'Special Elite', monospace;
+  text-transform:uppercase;
+  font-size:11px;
+  letter-spacing:.3em;
+  color:var(--tape);
+  margin-top:24px;
+}
+
+/* Scanline / timecode */
+.timecode{
+  position:absolute;
+  top:20px; right:56px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:.18em;
+  color:var(--tape);
+}
+.timecode::before{
+  content:"● REC "; color:var(--wine); animation: blink 1.8s steps(1,end) infinite;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+
+/* ========================================================================
+   PAGE 08 — PHOTO ESSAY (Prestige)
+   ======================================================================== */
+.essay{
+  background:var(--ink);
+  color:var(--linen);
+  min-height:100vh;
+  padding:60px 56px 72px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap:36px 40px;
+  position:relative;
+}
+.essay__head{
+  grid-column: 1 / span 2;
+  display:flex; justify-content:space-between; align-items:end;
+  padding-bottom:18px;
+  border-bottom:1px solid rgba(212,162,76,.4);
+}
+.essay__kick{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--cognac);
+}
+.essay__title{
+  font-family:'Fraunces', serif;
+  font-weight:300; font-style:italic;
+  font-size:clamp(40px, 5vw, 72px);
+  line-height:1;
+  margin:6px 0 0;
+}
+.essay__meta{
+  font-family:'Special Elite', monospace;
+  font-size:11px;
+  letter-spacing:.2em;
+  color:var(--linen);
+  text-align:right;
+  line-height:1.8;
+  opacity:.8;
+}
+.plate{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.plate__img{
+  position:relative;
+  width:100%;
+  aspect-ratio: 3 / 4;
+  background:#1a1814;
+  overflow:hidden;
+}
+.plate--wide .plate__img{ aspect-ratio: 21 / 9; }
+.plate__img .ph, .plate__img img{ width:100%; height:100%; object-fit:cover; }
+.plate__cap{
+  display:grid;
+  grid-template-columns: 50px 1fr;
+  gap:16px;
+  align-items:start;
+}
+.plate__num{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:28px;
+  color:var(--cognac);
+  line-height:1;
+  padding-top:2px;
+}
+.plate__text{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-size:15px;
+  line-height:1.5;
+  color:var(--linen);
+  max-width:380px;
+}
+.plate__text small{
+  display:block;
+  font-family:'Inter', sans-serif;
+  font-style:normal;
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--cognac);
+  margin-top:6px;
+}
+.essay__wide{ grid-column: 1 / span 2; }
+
+/* ========================================================================
+   PAGE 09 — CLOSING DIARY (Bio)
+   ======================================================================== */
+.diary{
+  background:var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+  padding:80px 72px;
+  display:grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap:72px;
+  position:relative;
+}
+.diary__letter{
+  background-image: linear-gradient(transparent 31px, rgba(107,78,61,.18) 32px);
+  background-size: 100% 32px;
+  padding:16px 8px;
+  max-width:640px;
+}
+.diary__kicker{
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--wine);
+  margin-bottom:16px;
+}
+.diary__salut{
+  font-family:'Caveat', cursive;
+  font-size:40px;
+  color:var(--ink);
+  margin:0 0 12px;
+  line-height:1;
+}
+.diary__body{
+  font-family:'Caveat', cursive;
+  font-size:26px;
+  line-height:32px;
+  color:var(--ink);
+  margin:0;
+}
+.diary__body p{ margin:0 0 16px; }
+.diary__body em{ color:var(--wine); font-style:italic; }
+.diary__sign{
+  font-family:'Caveat', cursive;
+  font-size:56px;
+  color:var(--wine);
+  margin-top:28px;
+  transform: rotate(-4deg);
+  display:inline-block;
+  line-height:1;
+}
+.diary__side{
+  position:relative;
+  display:flex; flex-direction:column; gap:24px;
+  padding-top:36px;
+}
+.diary__portrait{
+  position:relative;
+  aspect-ratio: 3/4;
+  background:#1a1512;
+  box-shadow: 0 14px 30px rgba(107,78,61,.28);
+  transform: rotate(2deg);
+}
+.diary__portrait .ph, .diary__portrait img{ width:100%; height:100%; object-fit:cover; }
+.diary__portrait::after{
+  content:""; position:absolute; inset:0; box-shadow: inset 0 0 0 10px #faf2df;
+}
+.diary__stamp{
+  position:absolute;
+  top:8px; left:-12px;
+  font-family:'Special Elite', monospace;
+  font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+  background:var(--ink); color:var(--cream);
+  padding:5px 8px;
+  transform: rotate(-3deg);
+  z-index:3;
+}
+.diary__margin{
+  font-family:'Caveat', cursive;
+  font-size:22px;
+  color:var(--terracotta);
+  max-width:260px;
+  transform:rotate(-2deg);
+  padding-left:20px;
+  border-left:2px solid var(--terracotta);
+}
+.diary__place{
+  font-family:'Special Elite', monospace;
+  font-size:11px; letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--sepia);
+  margin-top:auto;
+}
+
+/* ========================================================================
+   PAGE 10 — BACK COVER
+   ======================================================================== */
+.back{
+  background:var(--ink);
+  color:var(--linen);
+  min-height:100vh;
+  padding:80px 10vw;
+  display:grid;
+  grid-template-rows: auto 1fr auto;
+  position:relative;
+}
+.back__top{
+  display:flex; justify-content:space-between; align-items:flex-start;
+  font-family:'Special Elite', monospace;
+  font-size:11px;
+  letter-spacing:.22em;
+  color:var(--cognac);
+  text-transform:uppercase;
+}
+.back__top span{ color:var(--linen); opacity:.7; }
+.back__pull{
+  align-self:center;
+  text-align:center;
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(40px, 5.6vw, 88px);
+  line-height:1.1;
+  color:var(--linen);
+  max-width:1100px;
+  margin:0 auto;
+  position:relative;
+}
+.back__pull .mark{
+  font-family:'Fraunces', serif;
+  color:var(--cognac);
+  font-size:1.4em;
+  line-height:0;
+  vertical-align:-.2em;
+}
+.back__pull cite{
+  display:block;
+  margin-top:32px;
+  font-family:'Inter', sans-serif;
+  font-style:normal;
+  font-size:11px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--cognac);
+}
+.back__credits{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:24px;
+  padding-top:32px;
+  border-top:1px solid rgba(212,162,76,.4);
+  font-family:'Inter', sans-serif;
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--linen);
+  opacity:.85;
+  line-height:1.8;
+}
+.back__credits b{ color:var(--cognac); font-weight:500; display:block; margin-bottom:6px; letter-spacing:.22em; }
+.back__foot{
+  position:absolute;
+  bottom:32px; left:0; right:0;
+  text-align:center;
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--cognac);
+}
+
+/* ========================================================================
+   Navigation rail (light, non-invasive)
+   ======================================================================== */
+.rail{
+  position:fixed;
+  right:16px; top:50%;
+  transform:translateY(-50%);
+  z-index:50;
+  display:flex; flex-direction:column; gap:10px;
+  padding:10px 8px;
+  background:rgba(15,14,14,.55);
+  backdrop-filter: blur(8px);
+  border:1px solid rgba(244,235,208,.1);
+}
+.rail a{
+  width:22px; height:22px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'JetBrains Mono', monospace;
+  font-size:9px;
+  letter-spacing:.1em;
+  color:rgba(244,235,208,.55);
+  text-decoration:none;
+  border:1px solid transparent;
+}
+.rail a:hover{ color:var(--cognac); border-color:var(--cognac); }
+
+/* ========================================================================
+   COUPLE TEMPLATE ADDITIONS — fill-in prompts, dual perspectives, photo dir
+   ======================================================================== */
+
+/* Fill-in prompt blank */
+.fill{
+  display:inline-block;
+  border-bottom:1.5px solid currentColor;
+  min-width:140px;
+  padding:0 6px;
+  margin:0 2px;
+  font-family:'Caveat', cursive;
+  font-weight:500;
+  color: inherit;
+  opacity:.55;
+  font-size:.92em;
+}
+.fill--long{ min-width:240px; }
+.fill--xl{ display:block; min-width:0; width:100%; margin:6px 0; }
+
+/* Prompt card — small editorial hint to the couple filling in */
+.prompt-card{
+  border:1px dashed currentColor;
+  padding:14px 16px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:.16em;
+  line-height:1.8;
+  text-transform:uppercase;
+  opacity:.85;
+}
+.prompt-card b{
+  display:block;
+  font-family:'Special Elite', monospace;
+  font-size:12px;
+  letter-spacing:.22em;
+  margin-bottom:8px;
+  opacity:1;
+}
+.prompt-card p{ margin:0 0 6px; opacity:.8; text-transform:none; font-family:'Inter', sans-serif; letter-spacing:.06em; font-size:11px; }
+
+/* Photo direction block — always shown as editorial caption under every placeholder */
+.photo-dir{
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:.14em;
+  line-height:1.7;
+  color: var(--cognac);
+  text-transform:uppercase;
+  border-left:2px solid var(--cognac);
+  padding:8px 12px;
+  margin-top:10px;
+  background: rgba(212,162,76,.06);
+}
+.photo-dir b{ color:currentColor; letter-spacing:.22em; }
+.photo-dir span{ display:block; color:inherit; opacity:.82; }
+
+/* Structured photographer-brief block — richer, labelled rows */
+.pbrief{
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:.12em;
+  line-height:1.65;
+  color: var(--cognac);
+  border-left:2px solid var(--cognac);
+  padding:10px 14px;
+  margin-top:10px;
+  background: rgba(212,162,76,.06);
+}
+.pbrief__hd{
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-family:'Special Elite', monospace;
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color: currentColor;
+  margin-bottom:8px;
+  padding-bottom:6px;
+  border-bottom:1px dashed currentColor;
+  opacity:.9;
+}
+.pbrief__hd small{ font-family:'JetBrains Mono', monospace; opacity:.7; font-size:9px; letter-spacing:.2em; }
+.pbrief dl{ display:grid; grid-template-columns: 76px 1fr; gap:4px 12px; margin:0; }
+.pbrief dt{
+  font-family:'Special Elite', monospace;
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  opacity:.75;
+}
+.pbrief dd{
+  margin:0;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10.5px;
+  letter-spacing:.04em;
+  text-transform:none;
+  line-height:1.55;
+  color: inherit;
+  opacity:.95;
+}
+.pbrief__layout{
+  margin-top:10px;
+  padding-top:8px;
+  border-top:1px dashed currentColor;
+  font-family:'Special Elite', monospace;
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  display:flex; gap:10px; flex-wrap:wrap;
+  opacity:.9;
+}
+.pbrief__layout b{ letter-spacing:.22em; }
+.pbrief__layout em{
+  font-style:normal;
+  background: rgba(212,162,76,.18);
+  border:1px solid currentColor;
+  padding:2px 7px;
+}
+
+/* Variants to match page palette */
+.pbrief--ink   { color: var(--cognac); background: rgba(212,162,76,.06); border-left-color: var(--cognac); }
+.pbrief--cream { color: var(--wine);   background: rgba(110,20,35,.05);  border-left-color: var(--wine);   }
+.pbrief--noir  { color: var(--tape);   background: rgba(232,197,71,.06); border-left-color: var(--tape);   }
+.pbrief--sepia { color: var(--sepia);  background: rgba(107,78,61,.06);  border-left-color: var(--sepia);  }
+
+/* Dual-perspective split layout (A vs B) */
+.duo{
+  display:grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap:32px;
+  align-items:start;
+}
+.duo__divider{
+  background: currentColor;
+  opacity:.25;
+  align-self:stretch;
+}
+.duo__col h4{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  margin:0 0 6px;
+}
+.duo__col .who{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:38px;
+  line-height:1;
+  margin:0 0 18px;
+}
+.duo__col.a h4{ color: var(--terracotta); }
+.duo__col.b h4{ color: var(--im-accent); }
+.duo__q{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-size:17px;
+  line-height:1.35;
+  margin:16px 0 4px;
+  color: inherit;
+}
+.duo__a{
+  font-family:'Caveat', cursive;
+  font-size:22px;
+  line-height:1.25;
+  color: inherit;
+  opacity:.8;
+  border-bottom:1px solid currentColor;
+  padding-bottom:8px;
+}
+
+/* Letters between the two — side-by-side love notes */
+.letters{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:48px;
+  margin-top:24px;
+}
+.letter-note{
+  background: #faf2df;
+  color: var(--ink);
+  padding: 28px 28px 36px;
+  box-shadow: 0 16px 40px rgba(107,78,61,.22), 0 2px 0 rgba(212,162,76,.12);
+  position:relative;
+  font-family:'Caveat', cursive;
+}
+.letter-note--a{ transform: rotate(-1.2deg); }
+.letter-note--b{ transform: rotate(1.4deg); background:#f3ead0; }
+.letter-note::before{
+  content:"";
+  position:absolute;
+  top:-12px; left:50%;
+  transform:translateX(-50%) rotate(-3deg);
+  width:120px; height:22px;
+  background: rgba(212,162,76,.55);
+  box-shadow: 0 2px 3px rgba(0,0,0,.14);
+}
+.letter-note h5{
+  font-family:'Special Elite', monospace;
+  font-size:10px;
+  letter-spacing:.24em;
+  color: var(--wine);
+  text-transform:uppercase;
+  margin:0 0 6px;
+}
+.letter-note .to{
+  font-family:'Caveat', cursive;
+  font-size:34px;
+  line-height:1;
+  margin:0 0 10px;
+  color: var(--ink);
+}
+.letter-note p{
+  font-family:'Caveat', cursive;
+  font-size:22px;
+  line-height:1.3;
+  margin:0 0 10px;
+  color: var(--ink);
+}
+.letter-note .sign{
+  font-family:'Caveat', cursive;
+  font-size:44px;
+  color: var(--wine);
+  transform: rotate(-4deg);
+  display:inline-block;
+  margin-top:10px;
+  line-height:1;
+}
+
+/* Inline "choose one" chips for the couple */
+.chips{ display:inline-flex; flex-wrap:wrap; gap:6px; vertical-align:middle; }
+.chip-opt{
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border:1px solid currentColor;
+  opacity:.65;
+}
+
+/* Responsive — magazine is desktop-first, but degrade gracefully */
+@media (max-width: 900px){
+  .page{ padding:32px 24px; column-gap:12px; }
+  .toc{ grid-template-columns: 1fr; padding:48px 28px; }
+  .duo{ grid-template-columns: 1fr; }
+  .duo__divider{ display:none; }
+  .letters{ grid-template-columns: 1fr; gap:32px; }
+  .toc__head{ border-right:none; border-bottom:1px solid rgba(15,14,14,.18); padding-right:0; padding-bottom:24px; margin-bottom:24px;}
+  .feat1-body{ grid-template-columns: 1fr; padding:48px 28px; gap:28px;}
+  .noir__body{ grid-template-columns:1fr; }
+  .essay{ grid-template-columns: 1fr; padding:40px 28px;}
+  .diary{ grid-template-columns: 1fr; padding:48px 28px; gap:36px;}
+  .cover{ padding:28px 28px 36px;}
+  .scrap{ padding:40px 24px; }
+  .scrap__board{ min-height: 0; }
+  .rail{ display:none; }
+}
+
+
+/* ============================================================
+   Real photograph swap-in — .ph.has-img wraps an <img> that
+   fills the placeholder frame and inherits the section grade.
+   ============================================================ */
+.ph.has-img {
+  padding: 0 !important;
+  background: var(--ph-bg, #1a1a1a);
+  overflow: hidden;
+  position: relative;
+}
+.ph.has-img > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Section grades carry through to the loaded image */
+.ph.img-prestige > img   { filter: saturate(1.08) contrast(1.06) brightness(1.02); }
+.ph.img-scrapbook > img  { filter: saturate(.92) sepia(.14) contrast(.96) brightness(1.02); }
+.ph.img-noir > img       { filter: saturate(.62) contrast(1.12) brightness(.94) sepia(.08); }
+
+
+/* Filled-in placeholders — once populated, drop the blank-line border/underline */
+.fill.filled {
+  border-bottom: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  min-width: 0 !important;
+  display: inline;
+}
+/* Redacted answers stay visually redacted but carry typed text underneath */
+.redact .fill.filled {
+  color: transparent !important;
+}
+
+
+/* Filled placeholders — maximally specific override to kill any inherited border */
+span.fill.filled,
+.feat1-hero__lt span.fill.filled,
+.feat1-body span.fill.filled,
+.duo span.fill.filled,
+.cover span.fill.filled,
+.toc span.fill.filled,
+.inter span.fill.filled,
+.scrap span.fill.filled,
+.noir span.fill.filled,
+.essay span.fill.filled,
+.diary span.fill.filled,
+.back span.fill.filled {
+  border-bottom: 0 !important;
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  min-width: 0 !important;
+  text-decoration: none !important;
+  display: inline !important;
+}
+
+/* ========================================================================
+   COUPLES TEMPLATE — guided-fill helpers (v2)
+   Labelled prompts, examples, plain-language photo guides, page hints.
+   ======================================================================== */
+
+/* Prompt label — the short instruction that sits right before a .fill.
+   Looks like a pencil note, not a form label, so the page keeps its soul. */
+.prompt{
+  display:block;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:.18em;
+  line-height:1.5;
+  text-transform:uppercase;
+  color: inherit;
+  opacity:.72;
+  margin:14px 0 4px;
+}
+.prompt b{
+  font-family:'Special Elite', monospace;
+  font-size:11px;
+  letter-spacing:.22em;
+  opacity:1;
+  margin-right:6px;
+}
+.prompt--inline{
+  display:inline;
+  margin:0 6px 0 0;
+}
+
+/* Example chip — greyed italic serif hint that appears under / beside a field.
+   Always prefixed with e.g. — users know to replace it. */
+.eg{
+  display:block;
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:13px;
+  line-height:1.45;
+  color: inherit;
+  opacity:.42;
+  margin:2px 0 0;
+  letter-spacing:0;
+  text-transform:none;
+}
+.eg::before{
+  content:"e.g. ";
+  font-family:'JetBrains Mono', monospace;
+  font-style:normal;
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  opacity:.7;
+  margin-right:6px;
+}
+.eg--inline{
+  display:inline;
+  margin-left:8px;
+}
+
+/* Micro instruction — "write 1–2 short sentences", "don't overthink" */
+.micro{
+  font-family:'JetBrains Mono', monospace;
+  font-size:9px;
+  letter-spacing:.24em;
+  line-height:1.5;
+  text-transform:uppercase;
+  opacity:.5;
+  margin:6px 0 0;
+}
+
+/* Field-row — pairs a label with its blank on one tidy line when space allows */
+.field-row{
+  display:block;
+  margin:14px 0;
+}
+.field-row .prompt{ margin:0 0 3px; }
+
+/* Bigger, more obvious "write here" blank for the guided version.
+   Extends .fill — users still see it as a handwriting line. */
+.fill.fill--prompt{
+  opacity:.75;
+  min-width:200px;
+  color: inherit;
+}
+.fill.fill--prompt:empty::before,
+.fill.fill--prompt:not(:has(*)):empty::before{
+  content: "";
+}
+
+/* Plain-language photo guide — replaces the technical .pbrief for the
+   couples product. Three short rows: add / ideas / tip.                */
+.photo-guide{
+  font-family:'Inter', sans-serif;
+  font-size:12px;
+  line-height:1.55;
+  color: var(--cognac);
+  border:1px solid currentColor;
+  border-radius:2px;
+  padding:14px 16px;
+  margin-top:12px;
+  background: rgba(212,162,76,.05);
+  letter-spacing:.01em;
+}
+.photo-guide__hd{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-family:'Special Elite', monospace;
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color: currentColor;
+  margin-bottom:10px;
+  padding-bottom:8px;
+  border-bottom:1px dashed currentColor;
+  opacity:.95;
+}
+.photo-guide__hd small{
+  font-family:'JetBrains Mono', monospace;
+  opacity:.65;
+  font-size:9px;
+  letter-spacing:.2em;
+}
+.photo-guide dl{
+  display:grid;
+  grid-template-columns: 82px 1fr;
+  gap:8px 14px;
+  margin:0;
+  color: var(--ink);
+}
+.photo-guide dt{
+  font-family:'Special Elite', monospace;
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color: var(--cognac);
+  padding-top:2px;
+}
+.photo-guide dd{
+  margin:0;
+  font-family:'Inter', sans-serif;
+  font-size:12px;
+  line-height:1.55;
+  color: var(--ink);
+  opacity:.9;
+}
+.photo-guide ul{
+  margin:0;
+  padding-left:16px;
+}
+.photo-guide ul li{
+  margin:2px 0;
+}
+.photo-guide--dark{
+  color: var(--linen);
+  border-color: rgba(244,235,208,.4);
+  background: rgba(244,235,208,.04);
+}
+.photo-guide--dark dd,
+.photo-guide--dark dt{ color: var(--linen); }
+.photo-guide--dark dt{ color: var(--cognac); }
+
+/* Page-level "how this works" intro ribbon at top of heavy pages */
+.guide-ribbon{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color: var(--cognac);
+  border:1px solid currentColor;
+  padding:6px 12px;
+  border-radius:999px;
+  margin-bottom:18px;
+  background: rgba(212,162,76,.06);
+}
+.guide-ribbon b{
+  font-family:'Special Elite', monospace;
+  letter-spacing:.22em;
+  color: currentColor;
+}
+.guide-ribbon::before{
+  content:"◉";
+  font-size:8px;
+}
